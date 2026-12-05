@@ -23,6 +23,9 @@ public class WgClientConfig : ModConfig
     [Slider, DrawTicks, Range(WeightStage.Regular, WeightStage.Max), DefaultValue(WeightStage.Max)]
     public int StageCap;
 
+    [DefaultValue(true)]
+    public bool EnableFatMessages;
+
     [Header("Visual")]
     [DefaultValue(false)]
     public bool DisableJiggle;
