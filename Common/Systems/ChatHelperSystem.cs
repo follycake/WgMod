@@ -1,8 +1,5 @@
-using System;
-using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Chat;
-using Terraria.Localization;
 using Terraria.ModLoader;
 using WgMod.Common.Configs;
 using WgMod.Common.Players;

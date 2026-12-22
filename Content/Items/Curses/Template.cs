@@ -10,7 +10,7 @@ using WgMod.Common.Players;
 
 namespace WgMod.Content.Items.Curses;
 
-public class CurseTemplate : ModItem
+public abstract class CurseTemplate : ModItem
 {
     public virtual int CurseID => -1;
 
@@ -82,18 +82,4 @@ public class CurseTemplate : ModItem
     {
         itemGroup = ContentSamples.CreativeHelper.ItemGroup.RemainingUseItems;
     }
-}
-
-public enum CurseIDs
-{
-    Stuckage,
-    WeakChains,
-    WeakPulley,
-    Absorbant,
-    ThirteenDollarStaminaSystem,
-    RockBottom,
-    SlimeEater,
-    MoreFatteningEnemies,
-    StormDrain,
-    SuperSoft
 }

@@ -1,12 +1,11 @@
 using System;
 using System.IO;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
-using Humanizer;
 using WgMod.Content.Projectiles.Sentry;
 
 namespace WgMod.Content.Projectiles.Minions;
@@ -37,7 +36,7 @@ public class IndulgentImpBuff : ModBuff
 
 [Credit(ProjectRole.Programmer, Contributor.maimaichubs)]
 [Credit(ProjectRole.Artist, Contributor.sinnerdrip)]
-public class IndulgentImp : TargetProjectile
+public class IndulgentImp : ModMinion<IndulgentImpBuff>
 {
     enum State
     {
@@ -45,14 +44,12 @@ public class IndulgentImp : TargetProjectile
         Attacking,
     }
 
-    static readonly int _targetingDistance = 2000;
     static readonly int _projectileCooldown = 100;
 
     int _shootOffset = 0;
     int _baseDamage;
     State _state = State.Following;
     int _attackTimer = 1;
-    int _attackRange = 2000;
 
     bool _needsUpdate = false;
 
@@ -90,29 +87,19 @@ public class IndulgentImp : TargetProjectile
 
     public override void SetStaticDefaults()
     {
+        SetSummonStaticDefaults();
         Main.projFrames[Type] = 11;
-        ProjectileID.Sets.MinionTargettingFeature[Type] = true;
-
-        Main.projPet[Type] = true;
-
-        ProjectileID.Sets.MinionSacrificable[Type] = true;
-        ProjectileID.Sets.CultistIsResistantTo[Type] = true;
     }
 
     public sealed override void SetDefaults()
     {
+        SetSummonDefaults();
         DrawOffsetX = -20;
         DrawOriginOffsetY = -6;
 
         Projectile.width = 48;
         Projectile.height = 52;
         Projectile.tileCollide = false;
-
-        Projectile.friendly = true;
-        Projectile.minion = true;
-        Projectile.DamageType = DamageClass.Summon;
-        Projectile.minionSlots = 1f;
-        Projectile.penetrate = -1;
     }
 
     public override void OnSpawn(IEntitySource source)
@@ -384,12 +371,12 @@ public class IndulgentImp : TargetProjectile
     public override void AI()
     {
         Player owner = Main.player[Projectile.owner];
-        if (!CheckActive(owner))
+        if (!CheckActive())
             return;
 
-        SearchForTargets(owner, Projectile, _targetingDistance, out bool foundTarget, out float distanceFromTarget, out Vector2 targetCenter);
+        bool foundTarget = FindTarget(out Entity _, out float distanceFromTarget, out Vector2 targetCenter);
 
-        float speedMultiplier = 1 + distanceFromTarget / _attackRange;
+        float speedMultiplier = 1 + distanceFromTarget / _range;
 
         _teleDelay++;
 
@@ -469,19 +456,5 @@ public class IndulgentImp : TargetProjectile
             dust.velocity *= 3f;
             dust.noGravity = true;
         }
-    }
-
-    bool CheckActive(Player owner)
-    {
-        if (owner.dead || !owner.active)
-        {
-            owner.ClearBuff(ModContent.BuffType<IndulgentImpBuff>());
-            return false;
-        }
-
-        if (owner.HasBuff(ModContent.BuffType<IndulgentImpBuff>()))
-            Projectile.timeLeft = 2;
-
-        return true;
     }
 }
