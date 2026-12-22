@@ -23,10 +23,12 @@ public class HellsBeesBuff : ModBuff
 
 [Credit(ProjectRole.Programmer, Contributor.maimaichubs)]
 [Credit(ProjectRole.Artist, Contributor.sinnerdrip)]
-public class HellishBee : TargetProjectile
+public class HellishBee : ModMinion<HellsBeesBuff>
 {
     const int StageCount = 4;
     const int MaxStage = StageCount - 1;
+
+    protected override bool _checkLineOfSight => false;
 
     int _weightProgress;
     int _weightStage;
@@ -38,14 +40,16 @@ public class HellishBee : TargetProjectile
     public override void SetStaticDefaults()
     {
         Main.projFrames[Type] = 8;
-        Main.projPet[Type] = true;
 
+        Main.projPet[Type] = true;
         ProjectileID.Sets.MinionTargettingFeature[Type] = true;
         ProjectileID.Sets.CultistIsResistantTo[Type] = true;
     }
 
     public override void SetDefaults()
     {
+        SetSummonDefaults();
+
         Projectile.width = 34;
         Projectile.height = 40;
         Projectile.tileCollide = false;
@@ -54,7 +58,6 @@ public class HellishBee : TargetProjectile
         Projectile.minion = true;
         Projectile.DamageType = DamageClass.Summon;
         Projectile.minionSlots = 0f;
-        Projectile.penetrate = -1;
     }
 
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -104,25 +107,13 @@ public class HellishBee : TargetProjectile
 
         Player owner = Main.player[Projectile.owner];
 
-        if (!CheckActive(owner))
+        if (!CheckActive())
             return;
 
         GeneralBehavior(owner, out Vector2 vectorToIdlePosition, out float distanceToIdlePosition);
-        SearchForTargets(owner, Projectile, 700f, out bool foundTarget, out float distanceFromTarget, out Vector2 targetCenter);
+        bool foundTarget = FindTarget(out Entity _, out float distanceFromTarget, out Vector2 targetCenter);
         Movement(foundTarget, distanceFromTarget, targetCenter, distanceToIdlePosition, vectorToIdlePosition);
         Visuals();
-    }
-
-    bool CheckActive(Player owner)
-    {
-        if (owner.dead || !owner.active)
-        {
-            owner.ClearBuff(ModContent.BuffType<HellsBeesBuff>());
-            return false;
-        }
-        if (owner.HasBuff(ModContent.BuffType<HellsBeesBuff>()))
-            Projectile.timeLeft = 2;
-        return true;
     }
 
     void GeneralBehavior(Player owner, out Vector2 vectorToIdlePosition, out float distanceToIdlePosition)
