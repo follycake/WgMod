@@ -221,8 +221,7 @@ public class OverindulgentStatueBottom : ModNPC // These classes should not be c
             return 0f;
 
         float chance = SpawnCondition.DungeonNormal.Chance * 0.03f;
-
-        if (spawnInfo.Player.Curses().ActiveCurses[(int)CurseIDs.MoreFatteningEnemies])
+        if (spawnInfo.Player.Curses().MoreFatteningEnemies)
             chance *= 2f;
 
         int onTile = spawnInfo.SpawnTileType;

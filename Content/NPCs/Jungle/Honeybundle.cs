@@ -52,7 +52,7 @@ public class Honeybundle : ModNPC
         if (spawnInfo.SpawnTileY > (Main.worldSurface + Main.rockLayer) / 2)
             chance = 0.3f;
 
-        if (spawnInfo.Player.Curses().ActiveCurses[(int)CurseIDs.MoreFatteningEnemies])
+        if (spawnInfo.Player.Curses().MoreFatteningEnemies)
             chance *= 2f;
 
         return chance;

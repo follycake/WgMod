@@ -105,7 +105,7 @@ public partial class WgPlayer : ModPlayer
             mass = WeightGainRate.ApplyTo(mass);
         else if (mass < 0f)
         {
-            if (Player.Curses().ActiveCurses[(int)CurseIDs.RockBottom])
+            if (Player.Curses().RockBottom)
                 return 0f;
         }
         SetWeight(Weight + mass, effects);

@@ -9,25 +9,104 @@ using Terraria.ModLoader.IO;
 using WgMod.Content.Buffs;
 using WgMod.Content.Items.Curses;
 using WgMod.Content.TileEntities;
+using static Terraria.Utilities.NPCUtils;
 
 namespace WgMod.Common.Players;
+
+public enum CurseIDs
+{
+    Stuckage,
+    WeakChains,
+    WeakPulley,
+    Absorbant,
+    Stamina,
+    RockBottom,
+    SlimeEater,
+    MoreFatteningEnemies,
+    StormDrain,
+    SuperSoft
+}
 
 public class CursePlayer : ModPlayer
 {
     public bool[] ActiveCurses = new bool[10];
 
-    internal WgStat _stuckageSpeed = new(0.3f, 0.1f);
-    internal WgStat _grappleWeaken = new(0.1f, 0.99f);
+    public bool Stuckage
+    {
+        get => ActiveCurses[(int)CurseIDs.Stuckage];
+        set => ActiveCurses[(int)CurseIDs.Stuckage] = value;
+    }
 
-    internal Vector2 _oldVelocity;
+    public bool WeakChains
+    {
+        get => ActiveCurses[(int)CurseIDs.WeakChains];
+        set => ActiveCurses[(int)CurseIDs.WeakChains] = value;
+    }
 
-    internal int _absorbantTimer = 0;
+    public bool WeakPulley
+    {
+        get => ActiveCurses[(int)CurseIDs.WeakPulley];
+        set => ActiveCurses[(int)CurseIDs.WeakPulley] = value;
+    }
 
-    internal int _stormDrainTimer = 0;
+    public bool Absorbant
+    {
+        get => ActiveCurses[(int)CurseIDs.Absorbant];
+        set => ActiveCurses[(int)CurseIDs.Absorbant] = value;
+    }
+
+    public bool Stamina
+    {
+        get => ActiveCurses[(int)CurseIDs.Stamina];
+        set => ActiveCurses[(int)CurseIDs.Stamina] = value;
+    }
+
+    public bool RockBottom
+    {
+        get => ActiveCurses[(int)CurseIDs.RockBottom];
+        set => ActiveCurses[(int)CurseIDs.RockBottom] = value;
+    }
+
+    public bool SlimeEater
+    {
+        get => ActiveCurses[(int)CurseIDs.SlimeEater];
+        set => ActiveCurses[(int)CurseIDs.SlimeEater] = value;
+    }
+
+    public bool MoreFatteningEnemies
+    {
+        get => ActiveCurses[(int)CurseIDs.MoreFatteningEnemies];
+        set => ActiveCurses[(int)CurseIDs.MoreFatteningEnemies] = value;
+    }
+
+    public bool StormDrain
+    {
+        get => ActiveCurses[(int)CurseIDs.StormDrain];
+        set => ActiveCurses[(int)CurseIDs.StormDrain] = value;
+    }
+
+    public bool SuperSoft
+    {
+        get => ActiveCurses[(int)CurseIDs.SuperSoft];
+        set => ActiveCurses[(int)CurseIDs.SuperSoft] = value;
+    }
+
+    WgStat _stuckageSpeed = new(0.3f, 0.1f);
+    WgStat _grappleWeaken = new(0.1f, 0.99f);
+
+    Vector2 _oldVelocity;
+
+    int _absorbantTimer = 0;
+    readonly int _drinkAmount = 20;
+
+    int _stormDrainTimer = 0;
+
+    readonly int _timerMax = 6;
 
     public float _stamina = 100;
     public float _maxStamina = 100;
-    internal WgStat _staminaDrain = new(1f, 15f);
+    readonly float _staminaGain = 0.05f;
+    WgStat _staminaDrain = new(1f, 15f);
 
     public override void Load()
     {
@@ -43,134 +122,178 @@ public class CursePlayer : ModPlayer
         _oldVelocity = Player.velocity;
     }
 
-    public override void OnHitByNPC(NPC npc, Player.HurtInfo hurtInfo)
-    {
-        if (Player.TryGetModPlayer(out BuffHitPlayer plr) && ActiveCurses[(int)CurseIDs.SlimeEater] && plr._slimes.Contains(npc.type))
-            TakeBiteOutOfSlime(npc);
-    }
-
     public override void SaveData(TagCompound tag)
     {
         for (int i = 0; i < ActiveCurses.Length; i++)
             tag["ActiveCurse" + i] = ActiveCurses[i];
     }
+
     public override void LoadData(TagCompound tag)
     {
         for (int i = 0; i < ActiveCurses.Length; i++)
             ActiveCurses[i] = tag.GetBool("ActiveCurse" + i);
     }
 
+    public override void OnHitByNPC(NPC npc, Player.HurtInfo hurtInfo)
+    {
+        SlimeEaterUpdate(npc);
+    }
+
     public override void PreUpdateBuffs()
     {
-        if (ActiveCurses[(int)CurseIDs.ThirteenDollarStaminaSystem])
-            Player.AddBuff(ModContent.BuffType<Stamina>(), 2, true);
+        if (Stamina)
+        {
+            Player.AddBuff(ModContent.BuffType<Content.Buffs.Stamina>(), 2);
+        }
     }
 
     public override void PostUpdateEquips()
     {
-        if (ActiveCurses[(int)CurseIDs.SuperSoft])
-            SuperSoft();
+        SuperSoftUpdate();
     }
 
     public override void PostUpdateMiscEffects()
     {
-        if (ActiveCurses[(int)CurseIDs.Absorbant] && Player == Main.LocalPlayer)
-            Absorbant();
-
-        if (ActiveCurses[(int)CurseIDs.StormDrain] && Player == Main.LocalPlayer)
-            StormDrain();
-
-        if (ActiveCurses[(int)CurseIDs.ThirteenDollarStaminaSystem])
-            StaminaUpdate();
+        AbsorbantUpdate();
+        StormDrainUpdate();
+        StaminaUpdate();
     }
 
     public override void PostUpdateRunSpeeds()
     {
-        Stuckage();
+        RunStuckage();
     }
 
     public override void PostUpdate()
     {
-        if (ActiveCurses[(int)CurseIDs.WeakPulley] && Player.pulley)
-        {
-            float weight = Player.Wg().Weight.Mass;
-            float downWeigh = weight / 1250;
-
-            if (!Player.controlDown)
-                downWeigh = Math.Max(0, downWeigh - 0.1f);
-
-            if (Player.controlUp)
-                downWeigh = Math.Max(0, downWeigh * 0.67f);
-
-            if (downWeigh > 0f)
-                Player.velocity.Y += downWeigh;
-        }
+        WeakPulleyUpdate();
     }
 
-    public void Absorbant()
+    public void WeakPulleyUpdate()
     {
-        _absorbantTimer++;
-
-        if (_absorbantTimer < 6)
+        if (!WeakPulley)
+            return;
+        if (!Player.pulley)
             return;
 
-        _absorbantTimer = 0;
+        float weight = Player.Wg().Weight.Mass;
+
+        float downWeigh = weight / 1250;
+        if (!Player.controlDown)
+            downWeigh = Math.Max(0, downWeigh - 0.1f);
+        if (Player.controlUp)
+            downWeigh = Math.Max(0, downWeigh * 0.67f);
+        if (downWeigh > 0f)
+            Player.velocity.Y += downWeigh;
+    }
+
+    static bool TimerUpdate(ref int timer, int max)
+    {
+        timer++;
+        if (timer < max)
+            return false;
+        timer = 0;
+        return true;
+    }
+
+    void SlimeEaterUpdate(NPC npc)
+    {
+        if (!SlimeEater)
+            return;
+        if (!Player.TryGetModPlayer(out BuffHitPlayer plr))
+            return;
+
+        if (plr._slimes.Contains(npc.type))
+            BiteNPC(npc);
+    }
+
+    public void BiteNPC(NPC target)
+    {
+        int stage = Player.Wg().Weight.GetStage();
+        NPC.HitInfo info = target.CalculateHitInfo((stage + 1) * 10, Player.direction, knockBack: 1, damageVariation: true, luck: Player.luck);
+
+        target.StrikeNPC(info);
+        NetMessage.SendStrikeNPC(target, info);
+
+        Player.Wg().AddStomach(info.Damage / 5f);
+    }
+
+    void AbsorbantUpdate()
+    {
+        if (Player != Main.LocalPlayer)
+            return;
+        if (!Absorbant)
+        {
+            _absorbantTimer = 0;
+            return;
+        }
+
+        if (TimerUpdate(ref _absorbantTimer, _timerMax))
+            return;
+
+        if (Player.Wg().WeightGainRate.ApplyTo(1) == 0)
+            return;
+        if (!(Player.wet || Player.honeyWet || Player.lavaWet || Player.shimmerWet))
+            return;
 
         Point16 targetPos = Utils.ToTileCoordinates16(Player.Bottom - new Vector2(0, 2f));
 
-        Tile targetTile = Main.tile[targetPos.X, targetPos.Y];
+        AbsorbLiquid(targetPos);
+    }
 
-        if (targetTile.LiquidAmount <= 0)
+    public void AbsorbLiquid(Point16 position)
+    {
+        Tile tile = Main.tile[position.X, position.Y];
+
+        if (tile.LiquidAmount <= 0)
             return;
 
-        int drankLiquid = targetTile.LiquidType;
-        byte liquidLeft = (byte)Math.Max(targetTile.LiquidAmount - 20, 0);
-        int totalDrank = 20;
+        int drankLiquid = tile.LiquidType;
 
+        int liquidLeft = Math.Max(tile.LiquidAmount - _drinkAmount, 0);
+        int totalDrank = tile.LiquidAmount - liquidLeft;
+
+        tile.LiquidAmount = (byte)liquidLeft;
         if (liquidLeft == 0)
-            totalDrank -= targetTile.LiquidAmount;
-
-        targetTile.LiquidAmount = liquidLeft;
+            tile.LiquidType = LiquidID.Water;
 
         TEFeedingTube.FluidInfo fluidInfo = TEFeedingTube.FluidTable[drankLiquid];
-        Player.Wg().AddWeight(fluidInfo.Gain * totalDrank / 255f * 20);
+        Player.Wg().AddWeight(fluidInfo.Gain * totalDrank / 20);
 
-        if (liquidLeft == 0)
-            targetTile.LiquidType = LiquidID.Water; //i guess this is the default?
-
-        WorldGen.SquareTileFrame(targetPos.X, targetPos.Y, false);
+        WorldGen.SquareTileFrame(position.X, position.Y, false);
 
         if (Main.netMode == NetmodeID.MultiplayerClient)
-            NetMessage.sendWater(targetPos.X, targetPos.Y);
+            NetMessage.sendWater(position.X, position.Y);
         else
-            Liquid.AddWater(targetPos.X, targetPos.Y);
+            Liquid.AddWater(position.X, position.Y);
     }
 
-    public void StormDrain()
+    void StormDrainUpdate()
     {
-        _stormDrainTimer++;
+        if (Player != Main.LocalPlayer)
+            return;
+        if (!StormDrain)
+        {
+            _stormDrainTimer = 0;
+            return;
+        }
 
-        if (_stormDrainTimer < 6)
+        if (TimerUpdate(ref _stormDrainTimer, _timerMax))
             return;
 
-        _stormDrainTimer = 0;
-
-        if (Main.cloudAlpha > 0 && Player.ZoneRain)
-        {
-            Point16 targetPos = Utils.ToTileCoordinates16(Player.Center);
-            Tile targetTile = Main.tile[targetPos.X, targetPos.Y];
-
-            if (targetTile.WallType == WallID.None)
-                Player.Wg().AddWeight(Main.cloudAlpha * 0.5f);
-        }
+        if (Main.cloudAlpha > 0 && Player.ZoneRain && Player.behindBackWall)
+            Player.Wg().AddWeight(Main.cloudAlpha * 0.5f);
     }
 
-    public void StaminaUpdate()
+    void StaminaUpdate()
     {
-        _stamina += 0.05f;
+        if (!Stamina)
+            return;
+
+        _stamina += _staminaGain;
 
         if ((Player.sitting.isSitting || Player.sleeping.isSleeping) && !(Player.TryGetModPlayer(out TreadmillPlayer tp) && tp._onTreadmill))
-            _stamina += 0.1f;
+            _stamina += _staminaGain * 2;
 
         float lerping = Player.Wg().Weight.GetClampedFactor(Weight.Base, Weight.FromStage(WeightStage.Blob));
 
@@ -203,26 +326,25 @@ public class CursePlayer : ModPlayer
         Player.Wg().MovementPenalty *= movementMult;
     }
 
-    public void SuperSoft()
+    void SuperSoftUpdate()
     {
-        int extraLife = (int)Math.Floor((Player.Wg().Weight.Mass - 60) / 10f) * 5;
+        if (!SuperSoft)
+            return;
+
+        WgPlayer wg = Player.Wg();
+        int extraLife = (int)Math.Floor((wg.Weight.Mass - Weight.Base.Mass) / 10f) * 5;
         Player.statLifeMax2 += extraLife;
-        Player.Wg().MovementPenalty *= 1.75f;
+        wg.MovementPenalty *= 1.75f;
     }
 
-    public void TakeBiteOutOfSlime(NPC target)
+    void RunStuckage()
     {
-        int stage = Player.Wg().Weight.GetStage();
-        NPC.HitInfo info = target.CalculateHitInfo(stage * 10, Player.direction, knockBack: 1, damageVariation: true, luck: Player.luck);
-        target.StrikeNPC(info);
-        NetMessage.SendStrikeNPC(target, info);
+        if (!Stuckage)
+            return;
 
-        Player.Wg().AddStomach(info.Damage / 5f);
-    }
+        WgPlayer wg = Player.Wg();
 
-    public void Stuckage()
-    {
-        if (!ActiveCurses[(int)CurseIDs.Stuckage] || Player.Wg().Weight.GetStage() < WeightStage.Heavy)
+        if (wg.Weight.GetStage() < WeightStage.Heavy)
             return;
 
         Point16 targetPos = Utils.ToTileCoordinates16(Player.Hitbox.Center.ToVector2());
@@ -230,30 +352,61 @@ public class CursePlayer : ModPlayer
 
             return;
 
-        float value = Player.Wg().Weight.GetClampedFactor(Weight.FromStage(WeightStage.Heavy), Weight.FromStage(WeightStage.Immobile));
+        float lerping = wg.Weight.GetClampedFactor(Weight.FromStage(WeightStage.Heavy), Weight.FromStage(WeightStage.Immobile));
 
-        _stuckageSpeed.Lerp(value);
+        _stuckageSpeed.Lerp(lerping);
 
         Player.maxRunSpeed *= _stuckageSpeed;
         Player.accRunSpeed *= _stuckageSpeed;
         Player.runSlowdown /= _stuckageSpeed * 3;
     }
 
-    public static bool TileTypeMatches(Point16 target, ushort tileID) => Main.tile[target.X, target.Y].HasTile && Main.tile[target.X, target.Y].TileType == tileID;
-
-    static void GetGrapplingForces(On_Player.orig_GetGrapplingForces orig, Player self, Vector2 fromPosition, out int? preferredPlayerDirectionToSet, out float preferedPlayerVelocityX, out float preferedPlayerVelocityY)
+    public static bool TileTypeMatches(Point16 target, ushort tileID)
     {
-        if (!self.TryGetModPlayer(out CursePlayer plr))
-        {
-            orig(self, fromPosition, out preferredPlayerDirectionToSet, out preferedPlayerVelocityX, out preferedPlayerVelocityY);
+        Tile tile = Main.tile[target.X, target.Y];
+        return tile.HasTile && tile.TileType == tileID;
+    }
+
+    void GetGrapplingForces(On_Player.orig_GetGrapplingForces orig, Player self, Vector2 fromPosition, out int? preferredPlayerDirectionToSet, out float preferedPlayerVelocityX, out float preferedPlayerVelocityY)
+    {
+        orig(self, fromPosition, out preferredPlayerDirectionToSet, out preferedPlayerVelocityX, out preferedPlayerVelocityY);
+        if (!WeakChains)
             return;
+        if (Player.Wg().Weight.GetStage() < WeightStage.Heavy)
+            return;
+
+        bool hasAntiGrav = Main.projectile[self.grappling[0]].type == ProjectileID.AntiGravityHook || Main.projectile[self.grappling[0]].type == ProjectileID.StaticHook;
+        if (hasAntiGrav)
+            return;
+
+        float pullPower = 1f;
+        int hookCount = 0;
+        foreach (int projectileID in Player.grappling)
+        {
+            Projectile projectile = Main.projectile[projectileID];
+            if (projectile.ai[0] == 2f && !projectile.position.HasNaNs())
+            {
+                hookCount++;
+            }
         }
 
-        if (!plr.ActiveCurses[(int)CurseIDs.WeakChains])
-        {
-            orig(self, fromPosition, out preferredPlayerDirectionToSet, out preferedPlayerVelocityX, out preferedPlayerVelocityY);
+        float lerp = self.Wg().Weight.GetClampedFactor(Weight.FromStage(WeightStage.Heavy), Weight.FromStage(WeightStage.Blob));
+        _grappleWeaken.Lerp(lerp);
+
+        pullPower *= Math.Clamp(1 - _grappleWeaken / (1 + (float)Math.Log(hookCount) / 10f), 0f, 1f);
+
+        preferedPlayerVelocityX *= pullPower;
+        preferedPlayerVelocityY *= pullPower;
+
+        preferedPlayerVelocityX += _oldVelocity.X * (1 - pullPower);
+        preferedPlayerVelocityY += _oldVelocity.Y * (1 - pullPower) + Player.gravity * (1 - pullPower) * Player.gravDir;
+    }
+
+    void GetGrapplingForcesOld(On_Player.orig_GetGrapplingForces orig, Player self, Vector2 fromPosition, out int? preferredPlayerDirectionToSet, out float preferedPlayerVelocityX, out float preferedPlayerVelocityY)
+    {
+        orig(self, fromPosition, out preferredPlayerDirectionToSet, out preferedPlayerVelocityX, out preferedPlayerVelocityY);
+        if (!WeakChains)
             return;
-        }
 
         float targetX = 0f;
         float targetY = 0f;
@@ -280,8 +433,7 @@ public class CursePlayer : ModPlayer
                 if (projectile.type == ProjectileID.AntiGravityHook)
                 {
                     hasAntiGrav = true;
-                    Vector2 vector = new(self.controlRight.ToInt() - self.controlLeft.ToInt(), (self.controlDown.ToInt() - self.controlUp.ToInt()) * self.gravDir);
-
+                    Vector2 vector = new((float)(self.controlRight.ToInt() - self.controlLeft.ToInt()), (float)(self.controlDown.ToInt() - self.controlUp.ToInt()) * self.gravDir);
                     if (vector != Vector2.Zero)
                         vector.Normalize();
 
@@ -367,9 +519,9 @@ public class CursePlayer : ModPlayer
         {
             float lerp = self.Wg().Weight.GetClampedFactor(Weight.FromStage(WeightStage.Heavy), Weight.FromStage(WeightStage.Blob));
 
-            plr._grappleWeaken.Lerp(lerp);
+            _grappleWeaken.Lerp(lerp);
 
-            pullPower *= Math.Clamp(1 - plr._grappleWeaken / (1 + (float)Math.Log(hookCount) / 10f), 0f, 1f);
+            pullPower *= Math.Clamp(1 - _grappleWeaken / (1 + (float)Math.Log(hookCount) / 10f), 0f, 1f);
         }
 
         if (pullPower < 1f)
@@ -377,8 +529,8 @@ public class CursePlayer : ModPlayer
             preferedPlayerVelocityX *= pullPower;
             preferedPlayerVelocityY *= pullPower;
 
-            preferedPlayerVelocityX += plr._oldVelocity.X * (1 - pullPower);
-            preferedPlayerVelocityY += plr._oldVelocity.Y * (1 - pullPower) + self.gravity * (1 - pullPower) * self.gravDir;
+            preferedPlayerVelocityX += _oldVelocity.X * (1 - pullPower);
+            preferedPlayerVelocityY += _oldVelocity.Y * (1 - pullPower) + self.gravity * (1 - pullPower) * self.gravDir;
         }
     }
 
