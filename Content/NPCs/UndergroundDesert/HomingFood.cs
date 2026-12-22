@@ -12,7 +12,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Utilities;
 using WgMod.Content.Buffs.Debuffs;
-using WgMod.Content.Items.Curses;
 
 namespace WgMod.Content.NPCs.UndergroundDesert;
 

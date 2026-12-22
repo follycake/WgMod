@@ -9,7 +9,6 @@ using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Utilities;
-using WgMod.Content.Items.Curses;
 using WgMod.Content.NPCs.Gores;
 using WgMod.Content.Projectiles.Enemy;
 

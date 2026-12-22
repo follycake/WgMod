@@ -6,10 +6,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
-using WgMod.Content.Buffs;
-using WgMod.Content.Items.Curses;
 using WgMod.Content.TileEntities;
-using static Terraria.Utilities.NPCUtils;
 
 namespace WgMod.Common.Players;
 

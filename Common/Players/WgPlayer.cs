@@ -10,7 +10,6 @@ using WgMod.Common.Systems;
 using WgMod.Content.Achievements;
 using WgMod.Content.Buffs;
 using WgMod.Content.Buffs.Debuffs;
-using WgMod.Content.Items.Curses;
 
 namespace WgMod.Common.Players;
 

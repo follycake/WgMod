@@ -3,7 +3,6 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using WgMod.Content.Items.Curses;
 using WgMod.Content.Projectiles.Enemy;
 
 namespace WgMod.Content.NPCs.Jungle;

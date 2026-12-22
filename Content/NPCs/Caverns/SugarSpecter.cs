@@ -3,9 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Utilities;
-using WgMod.Common.Players;
 using WgMod.Content.Dusts;
-using WgMod.Content.Items.Curses;
 
 namespace WgMod.Content.NPCs.Caverns;
 

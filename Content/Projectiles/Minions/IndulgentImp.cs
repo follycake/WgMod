@@ -1,12 +1,11 @@
 using System;
 using System.IO;
+using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Microsoft.Xna.Framework;
-using Humanizer;
 using WgMod.Content.Projectiles.Sentry;
 
 namespace WgMod.Content.Projectiles.Minions;
