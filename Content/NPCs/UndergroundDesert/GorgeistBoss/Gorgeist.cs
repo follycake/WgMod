@@ -1,6 +1,8 @@
 ﻿using System;
 using Humanizer;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -11,7 +13,6 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.Utilities;
-using WgMod.Common.Players;
 using WgMod.Common.Systems;
 using WgMod.Content.Dusts;
 using WgMod.Content.Items.Armor.Vanity;
@@ -27,6 +28,7 @@ namespace WgMod.Content.NPCs.UndergroundDesert.GorgeistBoss;
 
 [Credit(ProjectRole.Programmer, Contributor.maimaichubs)]
 [Credit(ProjectRole.Artist, Contributor.drarky)]
+[Credit(ProjectRole.Artist, Contributor.igobee_)]
 public class Gorgeist : ModNPC
 {
     public enum Flags
@@ -51,6 +53,14 @@ public class Gorgeist : ModNPC
         // Phase 2
         Angry,
         Dash
+    }
+
+    public enum Banter
+    {
+        PlateToss,
+        FoodToss,
+        EvilLaugh,
+        Intro
     }
 
     public Flags BossFlags
@@ -83,12 +93,9 @@ public class Gorgeist : ModNPC
 
     public Player TargetPlayer;
 
-    readonly int _plateTossDialogue = 0;
-    readonly int _foodTossDialogue = 1;
-    readonly int _evilLaugh = 2;
-    readonly int _introDialogue = 3;
-
     public static readonly WeightedRandom<State> Phase1Attacks = new();
+
+    public static Asset<Texture2D> SoulTexture;
 
     public override void SetStaticDefaults()
     {
@@ -103,6 +110,8 @@ public class Gorgeist : ModNPC
         Phase1Attacks.Add(State.TossPlate, 2);
         Phase1Attacks.Add(State.TossFood, 1);
         Phase1Attacks.Add(State.CirclingPlayer, 1);
+
+        SoulTexture = Mod.Assets.Request<Texture2D>("Content/NPCs/UndergroundDesert/GorgeistBoss/GorgeistSoul");
     }
 
     public override void SetDefaults()
@@ -166,13 +175,15 @@ public class Gorgeist : ModNPC
 
     public override void FindFrame(int frameHeight)
     {
+        // Idle
         int startFrame = 0;
-        int finalFrame = 3;
+        int finalFrame = 2;
 
         if (HasFlag(Flags.SecondPhase))
         {
-            startFrame = 4;
-            finalFrame = 7;
+            // Idle fat
+            startFrame = 6;
+            finalFrame = 9;
 
             if (NPC.frame.Y < startFrame * frameHeight)
                 NPC.frame.Y = startFrame * frameHeight;
@@ -180,8 +191,9 @@ public class Gorgeist : ModNPC
 
         if (CurrentState == State.CirclingPlayer)
         {
-            startFrame = 8;
-            finalFrame = 9;
+            // Laugh
+            startFrame = 3;
+            finalFrame = 5;
 
             if (NPC.frame.Y < startFrame * frameHeight)
                 NPC.frame.Y = startFrame * frameHeight;
@@ -242,8 +254,7 @@ public class Gorgeist : ModNPC
     public override void OnSpawn(IEntitySource source)
     {
         SwitchState(State.Idle);
-
-        WittyBanter(_introDialogue, true);
+        WittyBanter(Banter.Intro, true);
     }
 
     public override void OnKill()
@@ -366,7 +377,7 @@ public class Gorgeist : ModNPC
 
     public WeightedRandom<string> WittyDialogue = new();
 
-    public void WittyBanter(int type, bool guaranteed = false)
+    public void WittyBanter(Banter type, bool guaranteed = false)
     {
         if (!guaranteed && Main.rand.NextBool(3))
             return;
@@ -375,20 +386,20 @@ public class Gorgeist : ModNPC
 
         switch (type)
         {
-            case 0:
+            case Banter.PlateToss:
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Dialogue.Gorgeist.PlateTossDialogue1"), 1);
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Dialogue.Gorgeist.PlateTossDialogue2"), 1);
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Dialogue.Gorgeist.PlateTossDialogue3"), 1);
                 break;
-            case 1:
+            case Banter.FoodToss:
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Dialogue.Gorgeist.FoodTossDialogue1"), 1);
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Dialogue.Gorgeist.FoodTossDialogue2"), 1);
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Dialogue.Gorgeist.FoodTossDialogue3"), 1);
                 break;
-            case 2:
+            case Banter.EvilLaugh:
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Dialogue.Gorgeist.EvilLaugh1"), 1);
                 break;
-            case 3:
+            case Banter.Intro:
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Dialogue.Gorgeist.IntroDialogue1"), 1);
                 break;
         }
@@ -514,7 +525,7 @@ public class Gorgeist : ModNPC
                             MultiThrow(); // Volley
                             break;
                     }
-                    WittyBanter(_plateTossDialogue);
+                    WittyBanter(Banter.PlateToss);
                     SetFlag(Flags.DidAttack);
                 }
                 break;
@@ -527,7 +538,7 @@ public class Gorgeist : ModNPC
                     if (Main.expertMode)
                         count = 6;
                     ThrowFood(count, 7f);
-                    WittyBanter(_foodTossDialogue);
+                    WittyBanter(Banter.FoodToss);
                     SetFlag(Flags.DidAttack);
                 }
                 break;
@@ -539,8 +550,7 @@ public class Gorgeist : ModNPC
                 Destination = TargetPlayer.Center + new Vector2(MathF.Cos(t) * (150f + TargetPlayer.width), MathF.Sin(t) * (150f + TargetPlayer.height));
 
                 if (StateTimer % 5 == 0)
-                    WittyBanter(_evilLaugh);
-
+                    WittyBanter(Banter.EvilLaugh);
                 break;
         }
     }
@@ -578,5 +588,12 @@ public class Gorgeist : ModNPC
         Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Sand, 0f + velocityX, -7f + velocityY);
         Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Sand, 5f + velocityX, -5f + velocityY);
         Dust.NewDust(NPC.position, NPC.width, NPC.height, DustID.Sand, -5f + velocityX, -5f + velocityY);
+    }
+
+    public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+    {
+        if (HasFlag(Flags.SecondPhase) && SoulTexture != null)
+            spriteBatch.Draw(SoulTexture.Value, NPC.Center - SoulTexture.Size() - screenPos, drawColor);
+        return true;
     }
 }
