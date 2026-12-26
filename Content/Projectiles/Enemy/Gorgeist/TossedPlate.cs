@@ -1,3 +1,6 @@
+using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -7,18 +10,23 @@ using WgMod.Content.Buffs.Debuffs;
 namespace WgMod.Content.Projectiles.Enemy.Gorgeist;
 
 [Credit(ProjectRole.Programmer, Contributor.maimaichubs)]
+[Credit(ProjectRole.Programmer, Contributor.follycake)]
 [Credit(ProjectRole.Artist, Contributor.igobee_)]
 public class TossedPlate : ModProjectile
 {
-    public const int FrameCount = 12;
+    public const int FrameCount = 2;
     public const int Death = 3 * 60;
 
     public int _deathTimer;
     public int _soundCooldown;
 
+    public readonly Vector2[] TrailPositions = new Vector2[32];
+    public static Asset<Texture2D> TrailTexture;
+
     public override void SetStaticDefaults()
     {
         Main.projFrames[Type] = FrameCount;
+        TrailTexture = Mod.Assets.Request<Texture2D>("Content/Projectiles/Enemy/Gorgeist/TossedPlate_Trail");
     }
 
     public override void SetDefaults()
@@ -60,6 +68,10 @@ public class TossedPlate : ModProjectile
             Projectile.frame++;
             Projectile.frame %= FrameCount;
         }
+
+        for (int i = 0; i < TrailPositions.Length - 1; i++)
+            TrailPositions[i] = TrailPositions[i + 1];
+        TrailPositions[^1] = Projectile.position;
     }
 
     public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -78,5 +90,15 @@ public class TossedPlate : ModProjectile
         SoundEngine.PlaySound(SoundID.Shatter, Projectile.position);
         for (int i = 0; i < 15; i++)
             Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Glass);
+    }
+
+    public override bool PreDraw(ref Color lightColor)
+    {
+        Rectangle trailA = TrailTexture.Frame(1, 4, 0, Projectile.frame);
+        Rectangle trailB = TrailTexture.Frame(1, 4, 0, Projectile.frame + 2);
+        Color color = new(1f, 1f, 1f, 0.3f);
+        Main.EntitySpriteDraw(TrailTexture.Value, TrailPositions[TrailPositions.Length / 2] - Main.screenPosition, trailA, color, 0f, Vector2.Zero, 1f, SpriteEffects.None);
+        Main.EntitySpriteDraw(TrailTexture.Value, TrailPositions[TrailPositions.Length / 4] - Main.screenPosition, trailB, color, 0f, Vector2.Zero, 1f, SpriteEffects.None);
+        return true;
     }
 }

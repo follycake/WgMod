@@ -92,6 +92,7 @@ public class Gorgeist : ModNPC
     public int DashCount;
 
     public Player TargetPlayer;
+    public int Platter;
 
     public static readonly WeightedRandom<State> Phase1Attacks = new();
 
@@ -255,10 +256,13 @@ public class Gorgeist : ModNPC
     {
         SwitchState(State.Idle);
         WittyBanter(Banter.Intro, true);
+
+        Platter = Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, Vector2.Zero, ModContent.ProjectileType<Platter>(), NPC.damage / 2, 2f, -1, NPC.whoAmI);
     }
 
     public override void OnKill()
     {
+        Main.projectile[Platter].Kill();
         DownedBossSystem.downedGorgeist = true;
     }
 
