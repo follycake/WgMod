@@ -456,7 +456,7 @@ public class Gorgeist : ModNPC
         SoundEngine.PlaySound(SoundID.Item1, NPC.Center);
         if (Main.netMode == NetmodeID.MultiplayerClient) // Needed so that we only spawn projectiles on the server
             return;
-        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, new(15f, 5f), ModContent.ProjectileType<TossedPlate>(), NPC.damage / 2, 2f, -1, TargetPlayer.Center.Y + offsetY, speedOffset);
+        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.Center, new(15f, 5f), ModContent.ProjectileType<TossedPlate>(), NPC.damage / 2, 2f, -1, TargetPlayer.Center.Y + offsetY, speedOffset, ai2: TargetPlayer.whoAmI);
     }
 
     public void ThrowPlateVariant(int variant, float speedOffset = 1)

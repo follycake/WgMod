@@ -14,18 +14,19 @@ namespace WgMod.Content.Projectiles.Enemy.Gorgeist;
 [Credit(ProjectRole.Artist, Contributor.igobee_)]
 public class TossedPlate : ModProjectile
 {
-    public const int FrameCount = 2;
     public const int Death = 3 * 60;
 
     public int _deathTimer;
     public int _soundCooldown;
+
+    public Player TargetPlayer => Main.player[(int)Projectile.ai[2]];
 
     public readonly Vector2[] TrailPositions = new Vector2[32];
     public static Asset<Texture2D> TrailTexture;
 
     public override void SetStaticDefaults()
     {
-        Main.projFrames[Type] = FrameCount;
+        Main.projFrames[Type] = 2;
         TrailTexture = Mod.Assets.Request<Texture2D>("Content/Projectiles/Enemy/Gorgeist/TossedPlate_Trail");
     }
 
@@ -61,13 +62,10 @@ public class TossedPlate : ModProjectile
             _soundCooldown = 0;
         }
 
-        Projectile.frameCounter++;
-        if (Projectile.frameCounter > 5)
-        {
-            Projectile.frameCounter = 0;
-            Projectile.frame++;
-            Projectile.frame %= FrameCount;
-        }
+        if (Projectile.Center.Y < TargetPlayer.Center.Y)
+            Projectile.frame = 1;
+        else
+            Projectile.frame = 0;
 
         for (int i = 0; i < TrailPositions.Length - 1; i++)
             TrailPositions[i] = TrailPositions[i + 1];
