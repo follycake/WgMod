@@ -7,13 +7,19 @@ using WgMod.Content.Buffs.Debuffs;
 namespace WgMod.Content.Projectiles.Enemy.Gorgeist;
 
 [Credit(ProjectRole.Programmer, Contributor.maimaichubs)]
-[Credit(ProjectRole.Artist, Contributor.PLACEHOLDER)]
+[Credit(ProjectRole.Artist, Contributor.igobee_)]
 public class TossedPlate : ModProjectile
 {
-    public static int Death = 3 * 60;
+    public const int FrameCount = 12;
+    public const int Death = 3 * 60;
 
     public int _deathTimer;
     public int _soundCooldown;
+
+    public override void SetStaticDefaults()
+    {
+        Main.projFrames[Type] = FrameCount;
+    }
 
     public override void SetDefaults()
     {
@@ -46,6 +52,14 @@ public class TossedPlate : ModProjectile
             SoundEngine.PlaySound(SoundID.Item7, Projectile.Center);
             _soundCooldown = 0;
         }
+
+        Projectile.frameCounter++;
+        if (Projectile.frameCounter > 5)
+        {
+            Projectile.frameCounter = 0;
+            Projectile.frame++;
+            Projectile.frame %= FrameCount;
+        }
     }
 
     public override void OnHitPlayer(Player target, Player.HurtInfo info)
@@ -63,8 +77,6 @@ public class TossedPlate : ModProjectile
     {
         SoundEngine.PlaySound(SoundID.Shatter, Projectile.position);
         for (int i = 0; i < 15; i++)
-        {
             Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Glass);
-        }
     }
 }
