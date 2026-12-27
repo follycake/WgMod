@@ -1,4 +1,5 @@
 ﻿using Terraria.ID;
+using WgMod.Common.Players;
 using WgMod.Common.Systems;
 
 namespace WgMod.Content.Items.Curses;
@@ -77,10 +78,9 @@ public class Absorbant : CurseTemplate
 
 [Credit(ProjectRole.Programmer, Contributor.jumpsu2)]
 [Credit(ProjectRole.Artist, Contributor.jumpsu2)]
-public class ThirteenDollarStaminaSystem : CurseTemplate
+public class Stamina : CurseTemplate
 {
-    public override int CurseID => (int)CurseIDs.ThirteenDollarStaminaSystem;
-
+    public override int CurseID => (int)CurseIDs.Stamina;
     public override string Texture => "WgMod/Content/Items/Curses/Exhaustion";
 
     public override void AddRecipes()

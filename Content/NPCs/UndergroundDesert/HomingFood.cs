@@ -12,7 +12,6 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Utilities;
 using WgMod.Content.Buffs.Debuffs;
-using WgMod.Content.Items.Curses;
 
 namespace WgMod.Content.NPCs.UndergroundDesert;
 
@@ -70,7 +69,7 @@ public class HomingFood : ModNPC
     public override float SpawnChance(NPCSpawnInfo spawnInfo)
     {
         float chance = SpawnCondition.DesertCave.Chance * 0.05f;
-        if (spawnInfo.Player.Curses().ActiveCurses[(int)CurseIDs.MoreFatteningEnemies])
+        if (spawnInfo.Player.Curses().MoreFatteningEnemies)
             chance *= 2f;
         return chance;
     }

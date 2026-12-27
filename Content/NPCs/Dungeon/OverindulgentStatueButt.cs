@@ -9,7 +9,6 @@ using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Utilities;
-using WgMod.Content.Items.Curses;
 using WgMod.Content.NPCs.Gores;
 using WgMod.Content.Projectiles.Enemy;
 
@@ -221,8 +220,7 @@ public class OverindulgentStatueBottom : ModNPC // These classes should not be c
             return 0f;
 
         float chance = SpawnCondition.DungeonNormal.Chance * 0.03f;
-
-        if (spawnInfo.Player.Curses().ActiveCurses[(int)CurseIDs.MoreFatteningEnemies])
+        if (spawnInfo.Player.Curses().MoreFatteningEnemies)
             chance *= 2f;
 
         int onTile = spawnInfo.SpawnTileType;

@@ -10,7 +10,6 @@ using WgMod.Common.Systems;
 using WgMod.Content.Achievements;
 using WgMod.Content.Buffs;
 using WgMod.Content.Buffs.Debuffs;
-using WgMod.Content.Items.Curses;
 
 namespace WgMod.Common.Players;
 
@@ -105,7 +104,7 @@ public partial class WgPlayer : ModPlayer
             mass = WeightGainRate.ApplyTo(mass);
         else if (mass < 0f)
         {
-            if (Player.Curses().ActiveCurses[(int)CurseIDs.RockBottom])
+            if (Player.Curses().RockBottom)
                 return 0f;
         }
         SetWeight(Weight + mass, effects);
