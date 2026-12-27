@@ -3,6 +3,7 @@ using Terraria;
 using Terraria.ModLoader;
 
 namespace WgMod.Content.Dusts;
+
 public class LardDustTiny : ModDust
 {
     public override string Texture => "WgMod/Content/NPCs/Gores/Lard_Tiny";

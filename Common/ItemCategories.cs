@@ -4,6 +4,7 @@ using WgMod.Content.Items.Consumables.Potions.WeightGainPotions;
 using WgMod.Content.Items.Consumables.Potions.WeightLossPotions;
 
 namespace WgMod.Common;
+
 public class ItemCategories
 {
     public static readonly HashSet<int> _weightGainPotions =
