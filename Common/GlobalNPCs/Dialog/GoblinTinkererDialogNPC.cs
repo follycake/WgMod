@@ -1,7 +1,5 @@
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
-using Terraria.ModLoader;
 using Terraria.Utilities;
 using WgMod.Common.Players;
 
@@ -9,22 +7,10 @@ namespace WgMod.Common.GlobalNPCs.Dialog;
 
 [Credit(ProjectRole.Programmer, Contributor.follycake)]
 [Credit(ProjectRole.Dialog, Contributor.ANONYMOUS)]
-public class GoblinTinkererDialogNPC : GlobalNPC
+public class GoblinTinkererDialogNPC : DialogNPC
 {
-    public override bool AppliesToEntity(NPC entity, bool lateInstantiation)
-    {
-        return entity.type == NPCID.GoblinTinkerer;
-    }
-
-    public static string GetText(string suffix, params object[] args)
-    {
-        return Language.GetTextValue("Mods.WgMod.Dialogue.GoblinTinkerer." + suffix, args);
-    }
-
-    public static string GetName(int npc)
-    {
-        return Main.npc[npc].GivenName;
-    }
+    public override int Type => NPCID.GoblinTinkerer;
+    public override string TypeName => nameof(NPCID.GoblinTinkerer);
 
     public override void GetChat(NPC npc, ref string finalChat)
     {
@@ -37,11 +23,11 @@ public class GoblinTinkererDialogNPC : GlobalNPC
         chat.Add(finalChat);
 
         if (stage >= WeightStage.Fat)
-        chat.Add(GetText("PlayerFat"));
-        
+            chat.Add(GetText("PlayerFat"));
+
         if (stage >= WeightStage.MorbidlyObese)
-        chat.Add(GetText("PlayerMorbidlyObese", Main.LocalPlayer.name));
-        
+            chat.Add(GetText("PlayerMorbidlyObese", Main.LocalPlayer.name));
+
         finalChat = chat;
     }
 }

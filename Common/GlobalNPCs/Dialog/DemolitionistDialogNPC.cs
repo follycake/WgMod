@@ -1,7 +1,5 @@
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
-using Terraria.ModLoader;
 using Terraria.Utilities;
 using WgMod.Common.Players;
 
@@ -9,22 +7,10 @@ namespace WgMod.Common.GlobalNPCs.Dialog;
 
 [Credit(ProjectRole.Programmer, Contributor.follycake)]
 [Credit(ProjectRole.Dialog, Contributor.ANONYMOUS)]
-public class DemolitionistDialogNPC : GlobalNPC
+public class DemolitionistDialogNPC : DialogNPC
 {
-    public override bool AppliesToEntity(NPC entity, bool lateInstantiation)
-    {
-        return entity.type == NPCID.Demolitionist;
-    }
-
-    public static string GetText(string suffix, params object[] args)
-    {
-        return Language.GetTextValue("Mods.WgMod.Dialogue.Demolitionist." + suffix, args);
-    }
-
-    public static string GetName(int npc)
-    {
-        return Main.npc[npc].GivenName;
-    }
+    public override int Type => NPCID.Demolitionist;
+    public override string TypeName => nameof(NPCID.Demolitionist);
 
     public override void GetChat(NPC npc, ref string finalChat)
     {
@@ -37,9 +23,9 @@ public class DemolitionistDialogNPC : GlobalNPC
         chat.Add(finalChat);
 
         if (stage == WeightStage.Overweight)
-        chat.Add(GetText("PlayerOverweight", Main.LocalPlayer.name));
-          if (stage == WeightStage.Fat)
-        chat.Add(GetText("PlayerOverweight", Main.LocalPlayer.name));
+            chat.Add(GetText("PlayerOverweight", Main.LocalPlayer.name));
+        if (stage == WeightStage.Fat)
+            chat.Add(GetText("PlayerOverweight", Main.LocalPlayer.name));
         if (stage == WeightStage.Obese)
             chat.Add(GetText("PlayerObese"));
         if (stage == WeightStage.MorbidlyObese)

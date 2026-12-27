@@ -1,7 +1,5 @@
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
-using Terraria.ModLoader;
 using Terraria.Utilities;
 using WgMod.Common.Players;
 
@@ -9,22 +7,10 @@ namespace WgMod.Common.GlobalNPCs.Dialog;
 
 [Credit(ProjectRole.Programmer, Contributor.follycake)]
 [Credit(ProjectRole.Dialog, Contributor.ANONYMOUS)]
-public class CyborgDialogNPC : GlobalNPC
+public class CyborgDialogNPC : DialogNPC
 {
-    public override bool AppliesToEntity(NPC entity, bool lateInstantiation)
-    {
-        return entity.type == NPCID.Cyborg;
-    }
-
-    public static string GetText(string suffix, params object[] args)
-    {
-        return Language.GetTextValue("Mods.WgMod.Dialogue.Cyborg." + suffix, args);
-    }
-
-    public static string GetName(int npc)
-    {
-        return Main.npc[npc].GivenName;
-    }
+    public override int Type => NPCID.Cyborg;
+    public override string TypeName => nameof(NPCID.Cyborg);
 
     public override void GetChat(NPC npc, ref string finalChat)
     {
@@ -35,19 +21,19 @@ public class CyborgDialogNPC : GlobalNPC
         int stage = wg.Weight.GetStage();
         WeightedRandom<string> chat = new();
         chat.Add(finalChat);
-        
+
         if (stage == WeightStage.Overweight)
-        chat.Add(GetText("PlayerOverweight"));
-        
+            chat.Add(GetText("PlayerOverweight"));
+
         if (stage == WeightStage.Fat)
-        chat.Add(GetText("PlayerOverweight"));
-        
+            chat.Add(GetText("PlayerOverweight"));
+
         if (stage == WeightStage.Obese)
-        chat.Add(GetText("PlayerOverweight"));
-        
+            chat.Add(GetText("PlayerOverweight"));
+
         if (stage >= WeightStage.MorbidlyObese)
-        chat.Add(GetText("PlayerMorbidlyObese"));
-        
+            chat.Add(GetText("PlayerMorbidlyObese"));
+
         finalChat = chat;
     }
 }

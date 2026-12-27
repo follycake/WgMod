@@ -1,7 +1,5 @@
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
-using Terraria.ModLoader;
 using Terraria.Utilities;
 using WgMod.Common.Players;
 
@@ -9,22 +7,10 @@ namespace WgMod.Common.GlobalNPCs.Dialog;
 
 [Credit(ProjectRole.Programmer, Contributor.follycake)]
 [Credit(ProjectRole.Dialog, Contributor.ANONYMOUS)]
-public class MerchantDialogNPC : GlobalNPC
+public class MerchantDialogNPC : DialogNPC
 {
-    public override bool AppliesToEntity(NPC entity, bool lateInstantiation)
-    {
-        return entity.type == NPCID.Merchant;
-    }
-
-    public static string GetText(string suffix, params object[] args)
-    {
-        return Language.GetTextValue("Mods.WgMod.Dialogue.Merchant." + suffix, args);
-    }
-
-    public static string GetName(int npc)
-    {
-        return Main.npc[npc].GivenName;
-    }
+    public override int Type => NPCID.Merchant;
+    public override string TypeName => nameof(NPCID.Merchant);
 
     public override void GetChat(NPC npc, ref string finalChat)
     {
@@ -65,14 +51,15 @@ public class MerchantDialogNPC : GlobalNPC
             chat.Add(GetText("PlayerMorbidlyObese"));
         }
         if (stage >= WeightStage.Encumbered)
-         chat.Add(GetText("PlayerEncumbered"));
+            chat.Add(GetText("PlayerEncumbered"));
 
         finalChat = chat;
-        
+
+        // TODO: Don't hardcode these
         if (finalChat == "I hope a scrawny kid like you isn't all that is standing between us and Cthulhu's Eye." && stage > 0 && stage < 3)
-        finalChat = "I hope a soft kid like you isn't all that is standing between us and Cthulhu's Eye.";
-        
+            finalChat = "I hope a soft kid like you isn't all that is standing between us and Cthulhu's Eye.";
+
         if (finalChat == "I hope a scrawny kid like you isn't all that is standing between us and Cthulhu's Eye." && stage > 2)
-        finalChat = "I hope a flabby kid like you isn't all that is standing between us and Cthulhu's Eye.";
+            finalChat = "I hope a flabby kid like you isn't all that is standing between us and Cthulhu's Eye.";
     }
 }

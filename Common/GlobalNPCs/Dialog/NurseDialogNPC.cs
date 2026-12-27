@@ -1,7 +1,6 @@
 using Terraria;
 using Terraria.GameContent.Events;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 using WgMod.Common.Players;
@@ -13,22 +12,10 @@ namespace WgMod.Common.GlobalNPCs.Dialog;
 
 [Credit(ProjectRole.Programmer, Contributor.follycake)]
 [Credit(ProjectRole.Dialog, Contributor.ANONYMOUS)]
-public class NurseDialogNPC : GlobalNPC
+public class NurseDialogNPC : DialogNPC
 {
-    public override bool AppliesToEntity(NPC entity, bool lateInstantiation)
-    {
-        return entity.type == NPCID.Nurse;
-    }
-
-    public static string GetText(string suffix, params object[] args)
-    {
-        return Language.GetTextValue("Mods.WgMod.Dialogue.Nurse." + suffix, args);
-    }
-
-    public static string GetName(int npc)
-    {
-        return Main.npc[npc].GivenName;
-    }
+    public override int Type => NPCID.Nurse;
+    public override string TypeName => nameof(NPCID.Nurse);
 
     public override void GetChat(NPC npc, ref string finalChat)
     {
@@ -131,12 +118,13 @@ public class NurseDialogNPC : GlobalNPC
             chat.Add(GetText(stage >= WeightStage.Fat ? "MilkmaidPlayerFat" : "Milkmaid", GetName(milkmaid)));
 
         finalChat = chat;
-        
-        //These allow vanilla dialogue to be replaced
+
+        // These allow vanilla dialogue to be replaced
+        // TODO: Don't hardcode these
         if (finalChat == "Would you like a lollipop?" && stage >= WeightStage.Chubby)
-        finalChat = "Would you like a sugar-free fruit snack?";
+            finalChat = "Would you like a sugar-free fruit snack?";
         if (finalChat == "That's not the biggest I've ever seen... Yes, I've seen bigger wounds for sure." && stage >= WeightStage.MorbidlyObese)
-        finalChat = "I'll admit that is, in fact, the biggest I've ever seen.";
+            finalChat = "I'll admit that is, in fact, the biggest I've ever seen.";
     }
 
     // folly: I don't feel like doing heal dialog right now

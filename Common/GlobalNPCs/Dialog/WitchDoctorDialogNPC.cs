@@ -1,7 +1,5 @@
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
-using Terraria.ModLoader;
 using Terraria.Utilities;
 using WgMod.Common.Players;
 
@@ -9,22 +7,10 @@ namespace WgMod.Common.GlobalNPCs.Dialog;
 
 [Credit(ProjectRole.Programmer, Contributor.follycake)]
 [Credit(ProjectRole.Dialog, Contributor.ANONYMOUS)]
-public class WitchDoctorDialogNPC : GlobalNPC
+public class WitchDoctorDialogNPC : DialogNPC
 {
-    public override bool AppliesToEntity(NPC entity, bool lateInstantiation)
-    {
-        return entity.type == NPCID.WitchDoctor;
-    }
-
-    public static string GetText(string suffix, params object[] args)
-    {
-        return Language.GetTextValue("Mods.WgMod.Dialogue.WitchDoctor." + suffix, args);
-    }
-
-    public static string GetName(int npc)
-    {
-        return Main.npc[npc].GivenName;
-    }
+    public override int Type => NPCID.WitchDoctor;
+    public override string TypeName => nameof(NPCID.WitchDoctor);
 
     public override void GetChat(NPC npc, ref string finalChat)
     {
@@ -37,23 +23,23 @@ public class WitchDoctorDialogNPC : GlobalNPC
         chat.Add(finalChat);
 
         if (stage == WeightStage.Overweight)
-        chat.Add(GetText("PlayerOverweight"));
-        
+            chat.Add(GetText("PlayerOverweight"));
+
         if (stage == WeightStage.Fat)
-        chat.Add(GetText("PlayerOverweight"));
-        
+            chat.Add(GetText("PlayerOverweight"));
+
         if (stage == WeightStage.Obese)
-        chat.Add(GetText("PlayerOverweight"));
-        
+            chat.Add(GetText("PlayerOverweight"));
+
         if (stage >= WeightStage.MorbidlyObese)
         {
-        chat.Add(GetText("PlayerMorbidlyObese1"));
-        chat.Add(GetText("PlayerMorbidlyObese2"));
+            chat.Add(GetText("PlayerMorbidlyObese1"));
+            chat.Add(GetText("PlayerMorbidlyObese2"));
         }
-        
+
         if (stage >= WeightStage.Encumbered)
-        chat.Add(GetText("PlayerEncumbered"));
-        
+            chat.Add(GetText("PlayerEncumbered"));
+
         finalChat = chat;
     }
 }

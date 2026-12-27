@@ -1,6 +1,5 @@
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.Utilities;
 using WgMod.Common.Players;
@@ -12,22 +11,10 @@ namespace WgMod.Common.GlobalNPCs.Dialog;
 
 [Credit(ProjectRole.Programmer, Contributor.follycake)]
 [Credit(ProjectRole.Dialog, Contributor.ANONYMOUS)]
-public class DryadDialogNPC : GlobalNPC
+public class DryadDialogNPC : DialogNPC
 {
-    public override bool AppliesToEntity(NPC entity, bool lateInstantiation)
-    {
-        return entity.type == NPCID.Dryad;
-    }
-
-    public static string GetText(string suffix, params object[] args)
-    {
-        return Language.GetTextValue("Mods.WgMod.Dialogue.Dryad." + suffix, args);
-    }
-
-    public static string GetName(int npc)
-    {
-        return Main.npc[npc].GivenName;
-    }
+    public override int Type => NPCID.Dryad;
+    public override string TypeName => nameof(NPCID.Dryad);
 
     public override void GetChat(NPC npc, ref string finalChat)
     {
@@ -90,9 +77,9 @@ public class DryadDialogNPC : GlobalNPC
             }
             if (player.ZoneJungle)
             {
-            chat.Add(GetText("FatJungle1"));
-            chat.Add(GetText("FatJungle2"));
-              }
+                chat.Add(GetText("FatJungle1"));
+                chat.Add(GetText("FatJungle2"));
+            }
             if (player.ZoneDesert)
                 chat.Add(GetText("FatDesert"));
             if (stage >= WeightStage.Chubby)

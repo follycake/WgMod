@@ -1084,6 +1084,91 @@ Items: {
 			Effects scale with your obesity
 			'''
 	}
+
+	GlowingSoup: {
+		DisplayName: Glowing Soup
+		Tooltip: ""
+	}
+
+	CopperFunnel: {
+		DisplayName: Copper Funnel
+		Tooltip: ""
+	}
+
+	DrinkingStraw: {
+		DisplayName: Drinking Straw
+		Tooltip: ""
+	}
+
+	LardDarterBanner: {
+		DisplayName: Lard Darter Banner
+		Tooltip: ""
+	}
+
+	LardlingBanner: {
+		DisplayName: Lardling Banner
+		Tooltip: ""
+	}
+
+	LardZombieBanner: {
+		DisplayName: Lard Zombie Banner
+		Tooltip: ""
+	}
+
+	AltarOfCurses: {
+		DisplayName: Altar Of Curses
+		Tooltip: ""
+	}
+
+	PremiumStraw: {
+		DisplayName: Premium Straw
+		Tooltip: ""
+	}
+
+	TinFunnel: {
+		DisplayName: Tin Funnel
+		Tooltip: ""
+	}
+
+	CrystalSugarHamaxe: {
+		DisplayName: Crystal Sugar Hamaxe
+		Tooltip: ""
+	}
+
+	HoneyChop: {
+		DisplayName: Honey Chop
+		Tooltip: ""
+	}
+
+	HoneyHammer: {
+		DisplayName: Honey Hammer
+		Tooltip: ""
+	}
+
+	CrystalSugarPickaxe: {
+		DisplayName: Crystal Sugar Pickaxe
+		Tooltip: ""
+	}
+
+	HoneyPick: {
+		DisplayName: Honey Pick
+		Tooltip: ""
+	}
+
+	PrincessFairy: {
+		DisplayName: Princess Fairy
+		Tooltip: ""
+	}
+
+	SlamFire: {
+		DisplayName: Slam Fire
+		Tooltip: ""
+	}
+
+	ImpScepter: {
+		DisplayName: Imp Scepter
+		Tooltip: ""
+	}
 }
 
 Buffs: {
@@ -1263,6 +1348,31 @@ Buffs: {
 		DisplayName: In'fat'uated
 		Description: Weight gain rate increased by {0}%
 	}
+
+	CrystalSugarFrenzy: {
+		DisplayName: Crystal Sugar Frenzy
+		Description: Mods.WgMod.Buffs.CrystalSugarFrenzy.Description
+	}
+
+	Honeyspored: {
+		DisplayName: Honeyspored
+		Description: Mods.WgMod.Buffs.Honeyspored.Description
+	}
+
+	Spored: {
+		DisplayName: Spored
+		Description: Mods.WgMod.Buffs.Spored.Description
+	}
+
+	Stamina: {
+		DisplayName: Stamina
+		Description: Mods.WgMod.Buffs.Stamina.Description
+	}
+
+	IndulgentImpBuff: {
+		DisplayName: Indulgent Imp Buff
+		Description: Mods.WgMod.Buffs.IndulgentImpBuff.Description
+	}
 }
 
 Configs: {
@@ -1350,6 +1460,16 @@ Configs: {
 			Label: Disable Advanced Jiggle
 			Tooltip: Disables advanced jiggle effects
 		}
+
+		EnableFatMessages: {
+			Label: Enable Fat Messages
+			Tooltip: ""
+		}
+
+		DisableGoreForCertainNPCs: {
+			Label: Disable Gore For Certain N P Cs
+			Tooltip: ""
+		}
 	}
 
 	WorkshopIconsConfig: {
@@ -1431,6 +1551,12 @@ Projectiles: {
 	HeartyHeart_Surround_Green_Strong.DisplayName: Hearty Heart
 	HeartyHeart_Surround_Strong.DisplayName: Hearty Heart
 	HeartyHeart_Direct_Spawner_Strong.DisplayName: Hearty Heart Hearter
+	HoneyGas.DisplayName: Honey Gas
+	FairyShot.DisplayName: Fairy Shot
+	IndulgentImp.DisplayName: Indulgent Imp
+	PremiumStrawProjectile.DisplayName: Premium Straw Projectile
+	IndulgentFireball.DisplayName: Indulgent Fireball
+	StrawProjectile.DisplayName: Straw Projectile
 }
 
 NPCs: {
@@ -1456,6 +1582,27 @@ NPCs: {
 		}
 
 		Census.SpawnCondition: Use {$Items.PowderedSugar.DisplayName} [i:WgMod/PowderedSugar] on a harpy
+	}
+
+	GroundedHarpy: {
+		DisplayName: Grounded Harpy
+
+		TownNPCMood: {
+			Content: I am content.
+			NoHome: I hate not having a home.
+			FarFromHome: I am too far from home.
+			LoveSpace: I love having so much space.
+			DislikeCrowded: I dislike how crowded I am.
+			HateCrowded: I hate how crowded I am.
+			LikeBiome: I like {BiomeName}.
+			DislikeBiome: I dislike {BiomeName}.
+			HateBiome: I hate {BiomeName}.
+			LoveNPC: I love {NPCName}.
+			LikeNPC: I like {NPCName}.
+			HateNPC: I hate {NPCName}.
+			LikeNPC_Princess: I like {NPCName}.
+			Princess_LovesNPC: I like {NPCName}.
+		}
 	}
 
 	HomingFood.DisplayName: Cursed Food
@@ -1485,6 +1632,29 @@ NPCs: {
 		Census.SpawnCondition: Reach a weight of at least Fat
 	}
 
+	Milkmaid: {
+		DisplayName: Milkmaid
+
+		TownNPCMood: {
+			Content: I am content.
+			NoHome: I hate not having a home.
+			FarFromHome: I am too far from home.
+			LoveSpace: I love having so much space.
+			DislikeCrowded: I dislike how crowded I am.
+			HateCrowded: I hate how crowded I am.
+			LoveBiome: I love {BiomeName}.
+			LikeBiome: I like {BiomeName}.
+			DislikeBiome: I dislike {BiomeName}.
+			HateBiome: I hate {BiomeName}.
+			LoveNPC: I love {NPCName}.
+			LikeNPC: I like {NPCName}.
+			DislikeNPC: I dislike {NPCName}.
+			HateNPC: I hate {NPCName}.
+			LikeNPC_Princess: I like {NPCName}.
+			Princess_LovesNPC: I like {NPCName}.
+		}
+	}
+
 	SweetSpirit.DisplayName: Sweet Spirit
 
 	OverflowingMimicNPC: {
@@ -1509,6 +1679,27 @@ NPCs: {
 		Census.SpawnCondition: Use {$Items.PowderedSugar.DisplayName} [i:WgMod/PowderedSugar] on a mimic
 	}
 
+	OverflowingMimic: {
+		DisplayName: Overflowing Mimic
+
+		TownNPCMood: {
+			Content: I am content.
+			NoHome: I hate not having a home.
+			FarFromHome: I am too far from home.
+			LoveSpace: I love having so much space.
+			DislikeCrowded: I dislike how crowded I am.
+			HateCrowded: I hate how crowded I am.
+			LoveBiome: I love {BiomeName}.
+			LikeBiome: I like {BiomeName}.
+			DislikeBiome: I dislike {BiomeName}.
+			LikeNPC: I like {NPCName}.
+			DislikeNPC: I dislike {NPCName}.
+			HateNPC: I hate {NPCName}.
+			LikeNPC_Princess: I like {NPCName}.
+			Princess_LovesNPC: I like {NPCName}.
+		}
+	}
+
 	SugarSpecter.DisplayName: Sugar Specter
 	SkeleborerHead.DisplayName: Skeleborer
 	SkeleborerBody.DisplayName: Skeleborer
@@ -1519,6 +1710,9 @@ NPCs: {
 	OverindulgentStatueTop.DisplayName: Overindulgent Statue
 	OverindulgentStatueMiddle.DisplayName: Overindulgent Statue
 	OverindulgentStatueBottom.DisplayName: Overindulgent Statue
+	LardDarter_Corrupt.DisplayName: Lard Darter_ Corrupt
+	LardDarter_Crimson.DisplayName: Lard Darter_ Crimson
+	Honeybundle.DisplayName: Honeybundle
 }
 
 Dialogue: {
@@ -1961,5 +2155,10 @@ Achievements: {
 	LetsGetPhysical: {
 		FriendlyName: Let's Get Physical!
 		Description: Mount a {$Items.Treadmill.DisplayName} while wearing the full Yoga Armor set.
+	}
+
+	Help: {
+		FriendlyName: Help
+		Description: Mods.WgMod.Achievements.Help.Description
 	}
 }

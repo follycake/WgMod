@@ -1,7 +1,5 @@
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
-using Terraria.ModLoader;
 using Terraria.Utilities;
 using WgMod.Common.Players;
 
@@ -9,22 +7,10 @@ namespace WgMod.Common.GlobalNPCs.Dialog;
 
 [Credit(ProjectRole.Programmer, Contributor.follycake)]
 [Credit(ProjectRole.Dialog, Contributor.ANONYMOUS)]
-public class GolferDialogNPC : GlobalNPC
+public class GolferDialogNPC : DialogNPC
 {
-    public override bool AppliesToEntity(NPC entity, bool lateInstantiation)
-    {
-        return entity.type == NPCID.Golfer;
-    }
-
-    public static string GetText(string suffix, params object[] args)
-    {
-        return Language.GetTextValue("Mods.WgMod.Dialogue.Golfer." + suffix, args);
-    }
-
-    public static string GetName(int npc)
-    {
-        return Main.npc[npc].GivenName;
-    }
+    public override int Type => NPCID.Golfer;
+    public override string TypeName => nameof(NPCID.Golfer);
 
     public override void GetChat(NPC npc, ref string finalChat)
     {
@@ -38,18 +24,17 @@ public class GolferDialogNPC : GlobalNPC
 
         if (stage >= WeightStage.Chubby)
         {
-        chat.Add(GetText("PlayerChubby1"));
-        chat.Add(GetText("PlayerChubby2"));
-        chat.Add(GetText("PlayerChubby3"));
+            chat.Add(GetText("PlayerChubby1"));
+            chat.Add(GetText("PlayerChubby2"));
+            chat.Add(GetText("PlayerChubby3"));
         }
-        
+
         if (stage >= WeightStage.Obese)
         {
-        chat.Add(GetText("PlayerObese1"));
-        chat.Add(GetText("PlayerObese2"));
+            chat.Add(GetText("PlayerObese1"));
+            chat.Add(GetText("PlayerObese2"));
         }
-        
-        
+
         finalChat = chat;
     }
 }
