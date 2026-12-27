@@ -1084,218 +1084,6 @@ Items: {
 			Effects scale with your obesity
 			'''
 	}
-
-	DrinkingStraw: {
-		DisplayName: Drinking Straw
-		Tooltip:
-			'''
-			Can be used to slurp up liquid or slimes
-			Does not work on other enemies
-			'You aren't actually going to try chugging the ocean, right?'
-			'''
-	}
-
-	CrystalSugarPickaxe: {
-		DisplayName: Crystal Sugar Pickaxe
-		Tooltip: Stats scale with your obesity
-	}
-
-	CrystalSugarHamaxe: {
-		DisplayName: Crystal Sugar Hamaxe
-		Tooltip: Stats scale with your obesity
-	}
-
-	HoneyPick: {
-		DisplayName: Honey Pick
-		Tooltip: ""
-	}
-
-	HoneyChop: {
-		DisplayName: Honey Chop
-		Tooltip: ""
-	}
-
-	HoneyHammer: {
-		DisplayName: Honey Hammer
-		Tooltip: ""
-	}
-
-	ImpScepter: {
-		DisplayName: Imp Scepter
-		Tooltip: ""
-	}
-
-	SlamFire: {
-		DisplayName: Slam Fire
-		Tooltip:
-			'''
-			Fires a focused spread of bullets
-			More powerful while tipsy, but sobers you up faster
-			'They never wanna come quietly...'
-			'''
-	}
-
-	CoolFuckingOrb: {
-		DisplayName: Cool Fucking Orb
-		Tooltip: ""
-	}
-
-	Curses: {
-		General: {
-			Active:
-				'''
-				[c/ff325a:This curse is currently enabled.]
-				[c/ff325a:Use the item to disable it.]
-				'''
-			Inactive:
-				'''
-				[c/6432ff:This curse is currently disabled.]
-				[c/6432ff:Use the item to enable it.]
-				'''
-		}
-
-		Absorbant: {
-			DisplayName: Absorbant
-			Tooltip:
-				'''
-				You will absorb liquid that you make contact with, causing weight gain
-				The amount of weight gained is determined by the liquid type
-				'''
-		}
-
-		MoreFatteningEnemies: {
-			DisplayName: Alluring Scent
-			Tooltip:
-				'''
-				Enemies that inflict weight gain become twice as common
-				[c/646464:Only affects enemies introduced in this mod]
-				'''
-		}
-
-		RockBottom: {
-			DisplayName: Rock Bottom
-			Tooltip: Prevents weight loss
-		}
-
-		SlimeEater: {
-			DisplayName: Slime Eater
-			Tooltip:
-				'''
-				Contact with slime-like enemies makes you take a bite out of them
-				This deals damage to the slime and fills up your stomach
-				'''
-		}
-
-		Stuckage: {
-			DisplayName: Stuckage
-			Tooltip: Getting through doors at higher weights may become difficult
-		}
-
-		ThirteenDollarStaminaSystem: {
-			DisplayName: Exhaustion
-			Tooltip:
-				'''
-				Moving around and using items slowly increases the weight penalty up to a 100% increase
-				Not moving will reduce the weight penalty up to a 40% reduction
-				Sitting or sleeping speeds up reduction
-				'''
-		}
-
-		WeakChains: {
-			DisplayName: Weak Chains
-			Tooltip: Grappling hooks become less effective at higher weights
-		}
-
-		WeakPulley: {
-			DisplayName: Weak Pulley
-			Tooltip: Ropes & chains become less effective at higher weights
-		}
-
-		StormDrain: {
-			DisplayName: Storm Drain
-			Tooltip:
-				'''
-				If it is raining, you will rapidly gain weight
-				This can be avoided by being underground or behind background walls
-				'''
-		}
-
-		SuperSoft: {
-			DisplayName: Super Soft
-			Tooltip:
-				'''
-				Weight penalty is increased by 75%
-				You gain +5 max life per 10kg above 60kg
-				'''
-		}
-	}
-
-	PrincessFairy: {
-		DisplayName: Princess Fairy
-		Tooltip: ""
-	}
-
-	AltarOfCurses: {
-		DisplayName: Altar of Curses
-		Tooltip:
-			'''
-			Used to craft curses to modify the experience
-			[c/ffff30:The mod is not designed with curses in mind,]
-			[c/ffff30:they are either to add more challenge or just for fun.]
-			'''
-	}
-
-	GlowingSoup: {
-		DisplayName: Glowing Soup
-		Tooltip:
-			'''
-			Minor improvements to all stats
-			May cause side effects
-			'''
-	}
-
-	CopperFunnel: {
-		DisplayName: Copper Funnel
-		Tooltip:
-			'''
-			Use on another player to feed them something from your inventory
-			The item that will be used is displayed next to the cursor
-			'''
-	}
-
-	TinFunnel: {
-		DisplayName: Tin Funnel
-		Tooltip:
-			'''
-			Use on another player to feed them something from your inventory
-			The item that will be used is displayed next to the cursor
-			'''
-	}
-
-	LardDarterBanner: {
-		DisplayName: Lard Darter Banner
-		Tooltip: ""
-	}
-
-	LardlingBanner: {
-		DisplayName: Lardling Banner
-		Tooltip: ""
-	}
-
-	LardZombieBanner: {
-		DisplayName: Lard Zombie Banner
-		Tooltip: ""
-	}
-
-	PremiumStraw: {
-		DisplayName: Premium Straw
-		Tooltip:
-			'''
-			Can be used to slurp up liquid or slimes
-			Does not work on other enemies
-			'Why would you need a reinforced drinking straw.'
-			'''
-	}
 }
 
 Buffs: {
@@ -1473,42 +1261,7 @@ Buffs: {
 
 	Infatuated: {
 		DisplayName: In'fat'uated
-		Description: Weight gain rate increased by 75%
-	}
-
-	CrystalSugarFrenzy: {
-		DisplayName: Crystal Sugar Frenzy
-		Description: Increases mining speed by {0}%
-	}
-
-	IndulgentImpBuff: {
-		DisplayName: Indulgent Imp Buff
-		Description: Mods.WgMod.Buffs.IndulgentImpBuff.Description
-	}
-
-	Stamina: {
-		DisplayName: Stamina
-		AltDisplayName: Stamina (or lack thereof)
-		Description: Reduces movement penalty by {0}%
-		AltDescription: Increases movement penalty by {0}%
-	}
-
-	Spored: {
-		DisplayName: Spored
-		Description:
-			'''
-			'You think you might be gaining weight...'
-			'But it could just be your imagination.'
-			'''
-	}
-
-	Honeyspored: {
-		DisplayName: Honeyspored
-		Description:
-			'''
-			'You think you might be gaining weight...'
-			'But it could just be your imagination.'
-			'''
+		Description: Weight gain rate increased by {0}%
 	}
 }
 
@@ -1597,16 +1350,6 @@ Configs: {
 			Label: Disable Advanced Jiggle
 			Tooltip: Disables advanced jiggle effects
 		}
-
-		DisableGoreForCertainNPCs: {
-			Label: Disable Gore for This Mod's Town NPCs
-			Tooltip: Causes specific town NPCs to poof like town pets
-		}
-
-		EnableFatMessages: {
-			Label: Enable Fat Messages
-			Tooltip: Whether to add little effects to your messages
-		}
 	}
 
 	WorkshopIconsConfig: {
@@ -1641,7 +1384,6 @@ Tiles: {
 
 	BarnDresser.MapEntry: Barn Dresser
 	Oven.MapEntry: Oven
-	AltarOfCurses.MapEntry: Altar of Curses
 }
 
 InfoDisplays.PortableScale_InfoDisplay.DisplayName: Current weight
@@ -1689,17 +1431,10 @@ Projectiles: {
 	HeartyHeart_Surround_Green_Strong.DisplayName: Hearty Heart
 	HeartyHeart_Surround_Strong.DisplayName: Hearty Heart
 	HeartyHeart_Direct_Spawner_Strong.DisplayName: Hearty Heart Hearter
-	StrawProjectile.DisplayName: Straw
-	IndulgentImp.DisplayName: Indulgent Imp
-	IndulgentFireball.DisplayName: Indulgent Fireball
-	SmartShot.DisplayName: Smart Shot
-	FairyShot.DisplayName: Fairy Shot
-	HoneyGas.DisplayName: Honeycloud
-	PremiumStrawProjectile.DisplayName: Premium Straw
 }
 
 NPCs: {
-	GroundedHarpy: {
+	GroundedHarpyNPC: {
 		DisplayName: Grounded Harpy
 
 		TownNPCMood: {
@@ -1720,12 +1455,12 @@ NPCs: {
 			DislikeBiome: It's c-c-cold! I need to fly south for the winter!
 		}
 
-		Census.SpawnCondition: Use {$Items.PowderedSugar.DisplayName} [i:WgMod/PowderedSugar] on a {$NPCName.Harpy}
+		Census.SpawnCondition: Use {$Items.PowderedSugar.DisplayName} [i:WgMod/PowderedSugar] on a harpy
 	}
 
 	HomingFood.DisplayName: Cursed Food
 
-	Milkmaid: {
+	MilkmaidNPC: {
 		DisplayName: Milkmaid
 
 		TownNPCMood: {
@@ -1752,7 +1487,7 @@ NPCs: {
 
 	SweetSpirit.DisplayName: Sweet Spirit
 
-	OverflowingMimic: {
+	OverflowingMimicNPC: {
 		TownNPCMood: {
 			HateNPC: Taxman take gold coins! Evil! Full of malice!
 			LikeNPC: Like bomb guy! Throw bombs! Boom!
@@ -1771,7 +1506,7 @@ NPCs: {
 		}
 
 		DisplayName: Overflowing Mimic
-		Census.SpawnCondition: Use {$Items.PowderedSugar.DisplayName} [i:WgMod/PowderedSugar] on a {$NPCName.Mimic} or an {$NPCName.IceMimic}
+		Census.SpawnCondition: Use {$Items.PowderedSugar.DisplayName} [i:WgMod/PowderedSugar] on a mimic
 	}
 
 	SugarSpecter.DisplayName: Sugar Specter
@@ -1784,9 +1519,6 @@ NPCs: {
 	OverindulgentStatueTop.DisplayName: Overindulgent Statue
 	OverindulgentStatueMiddle.DisplayName: Overindulgent Statue
 	OverindulgentStatueBottom.DisplayName: Overindulgent Statue
-	Honeybundle.DisplayName: Honeybundle
-	LardDarter_Corrupt.DisplayName: Lard Darter
-	LardDarter_Crimson.DisplayName: Lard Darter
 }
 
 Dialogue: {
@@ -1895,29 +1627,32 @@ Dialogue: {
 	}
 
 	Nurse: {
-		PlayerStage1: If you need some diet advice I have a selection of books on the subject.
-		PlayerStage2: If you need some diet advice I have a selection of books on the subject.
-		PlayerStage3: You've gotten fatter since your last checkup.
-		PlayerStage4: You are medically obese. This is serious, you need to lose weight.
-		PlayerStage5: You are now morbidly obese. I'm prescribing you a diet and exercise routine, follow it before you end up a cautionary tale.
-		PlayerStage6:
-			'''
-			If you break my door I'm adding it to your bill.
-			Stop ignoring my advice, you can still turn this around.
-			'''
-		PlayerStage7: Can you even move?
-		PlayerStage8:
-			'''
-			There are some exercises you can do to help manage your weight, even at this size.
-			At least your access to food has been restricted.
-			'''
-		PlayerStage9:
-			'''
-			I'm both impressed and disgusted.
-			There aren't any official terms for your weight range.
-			I don't have any more weight loss advice for you, not that you ever listened.
-			'''
+		LegacyDialog.50: Would you like a sugar-free gummy?
+		PlayerChubby1: As your medical provider, I'm concerned about your weight.
+		PlayerChubby2: Well, you get plenty of exercise... how's your diet?
+		PlayerChubby3: If you need some diet advice I have a selection of books on the subject.
+		PlayerOverweight1: As your medical provider, I'm concerned about your weight.
+		PlayerOverweight2: If you need some diet advice I have a selection of books on the subject.
+		PlayerOverweight3: Well, you get plenty of exercise... how's your diet?
+		PlayerFat1: You've gotten fatter since your last checkup.
+		PlayerFat2: Obesity is associated with a number of health problems. Although you might get stuck in a cave first.
+		PlayerObese1: You are medically obese. This is serious, you need to lose weight.
+		PlayerObese2: Obesity is associated with a number of health problems. Although you might get stuck in a cave first.
+		PlayerMorbidlyObese: You are now morbidly obese. I'm prescribing you a diet and exercise routine, follow it before you end up a cautionary tale.
+		PlayerBarelyMobile1: If you break my door I'm adding it to your bill.
+		PlayerBarelyMobile: Stop ignoring my advice, you can still turn this around.
+		PlayerEncumbered1: Can you even move?
+		PlayerEncumbered2: You're not even trying, are you?
+		PlayerImmobile1: There are some exercises you can do to help manage your weight, even at this size.
+		PlayerImmobile2: At least your access to food has been restricted.
+		PlayerBlob1: I'm both impressed and disgusted.
+		PlayerBlob2: There aren't any official terms for your weight range.
+		PlayerBlob3: I don't have any more weight loss advice for you, not that you ever listened.
 		PlayerFatPlus: I understand that potions are helpful, but they're also loaded with calories. Use them in moderation.
+		PlayerObesePlus: No, don't sit on the table. We can do this on the ground. Less risky.
+		PlayerEncumberedPlus1: Can't you move your arm any more than that? I can't see.
+		PlayerEncumberedPlus2: I'm a doctor, not a miracle worker.
+		PlayerEncumberedPlus3: It's your fault I go through so many rolls of bandages.
 		PlayerObesePlusPartyGirl: Bad influences can only make your weight problem worse, don't listen to them.
 		PlayerObesePlusGoblinMechanic: Despite their convenience, mobility aids only make the problem worse as they deprive you of physical activity, please don't use them.
 		PlayerBarelyMobilePlusPartyGirl: Stay away from {0}'s, it might be the last time you walk.
@@ -1935,34 +1670,213 @@ Dialogue: {
 
 	Dryad: {
 		PlayerStage1: You've been enjoying nature's gifts.
-		PlayerStage2: You've been enjoying nature's gifts.
-		PlayerStage3: Stay thin; Terraria needs someone fit!
-		PlayerStage4: Heroes are supposed to be thin.
-		PlayerStage5: A gut like that does not fit someone supposed to cleanse the land.
+		PlayerStage2: You've really been enjoying nature's gifts.
+		PlayerFat1: Stay thin; Terraria needs someone fit!
+		PlayerFat2: Take care not to let frivolous pursuits distract from your task.
+		PlayerObese1: Heroes are supposed to be thin.
+		PlayerObese2: I would call this unnatural, but I detect neither Corruption nor Crimson within your body. I do not know what to think…
+		PlayerMorbidlyObese1: A gut like that does not fit someone supposed to cleanse the land.
+		PlayerMorbidlyObese2: I would call this unnatural, but I detect neither Corruption nor Crimson within your body. I do not know what to think…
 		PlayerStage6: There are gluttony demons thinner than you.
 		PlayerStage7: Heroes are supposed to be mobile.
 		PlayerStage8: You're not a tree, you shouldn't be stuck in one place like this.
 		PlayerStage9: Can you even see past your {0}?
-		PlayerObesePlus: Corruption takes many forms, falling to one's own hunger is one of them.
-		PlayerMorbidlyObesePlus: The bounty of nature is for all, please leave some for the others.
+		PlayerObesePlus1: Corruption takes many forms, falling to one's own hunger is one of them.
+		PlayerObesePlus2: The bounty of nature is for all, please leave some for the others.
+		PlayerMorbidlyObesePlus: *sigh* If this is who I must entrust the safeguarding of our world to, then so be it.
 		PlayerEncumberedPlus: I wonder how many animals your diet could support.
 		Fat: It's just the strength of nature making me fat.
 		FatRaining: The rain makes it impossible for a dryad to lose weight.
 		FatRainingHomeless: I need a roof before I become wider than I am tall!
 		FatNurse: Could you tell {0} to get off my case?
-		FatJungle:
-			'''
-			The abundance of nature here makes it difficult for a dryad to regulate their weight.
-			I have accepted that the humidity will keep me fat.
-			'''
+		FatJungle1: The abundance of nature here makes it difficult for a dryad to regulate their weight.
+		FatJungle2: I have accepted that the humidity will keep me fat.
 		FatDesert: It's just water weight, I need it here.
 		FatPlayerFat: You understand how hard it is to keep the weight off.
-		FatPlayerFatNurse: Dont tell {0}, but im already doing as much as i can to stay thin.
+		FatPlayerFatNurse: Dont tell {0}, but I'm already doing as much as I can to stay thin.
 		FatPlayerNotMobile: As much as I hate being fat, immobility feels right.
 		OverflowingMimic: You are supposed to banish evil, not feed it.
 		FattenedWildlife: Your need to fatten the wildlife is insulting.
 		Milkmaid: I can accept {0} being fat since she is a cow, it is only natural.
 		ZoologistFat: It is a shame to see one such as {0} fall for gluttony.
+	}
+
+	Zoologist: {
+		Fat: Phew… is it me, or is it really warm in here?
+		PlayerOverweight1: Uhm, {0}, this is like, a little much. Are you alright?
+		PlayerOverweight2: I'm always careful that all my critters get the right kind of food, and not too much.
+		PlayerObese1: Is this like, a curse? Bro, you totally got the short end of the stick.
+		PlayerObese2: I bet a mount could help you get around, but like... I don't wanna be mean, but I also don't want one of my critters getting squished.
+		PlayerObese3: An adult male grizzly bear is 600 pounds, which means you're now bigger than one! Uhm... sorry.
+		PlayerObeseTransformed: ...BIG! YIPE!!
+	}
+
+	Merchant: {
+		PlayerChubby1: I have a feeling you'd like to peruse my assortment of candies.
+		PlayerChubby2: Rope climbing is excellent for the waistline, you know.
+		PlayerFat1: We're perfectly safe from the terrors of the night if they have to get through you first... ha!
+		PlayerFat2: Rope climbing is excellent for the waistline... Ah, who am I kidding?
+		PlayerMorbidlyObese: Holy smokes, kid.
+		PlayerEncumbered: I'd like to know where you're buying all that food, because it sure isn't from me.
+	}
+
+	Demolitionist: {
+		PlayerOverweight: I'm all for a bit of feasting and mead, {0}, but even I know not to go overboard.
+		PlayerObese: Need something to help roll you out of bed?
+		PlayerBarelyMobile: Maybe there's something to this natural blast cushioning idea of yours.
+	}
+
+	DyeTrader: {
+		PlayerOverweight1: Ah! Apologies, my friend, I did not mean to stare.
+		PlayerOverweight2: Dark colors and vertical lines are slimming. The right palette can work marvels.
+		PlayerObese: No extra charge for you, my dear. I do relish a challenge.
+		PlayerBarelyMobile1: What a fantastic canvas you are. Would you like to stay awhile, and let me test my newest creations?
+		PlayerBarelyMobile2: Contrast and bold patterns can accentuate the figure. Here, let me-
+	}
+
+	Angler: {
+		PlayerOverweight1: Wow, did you get even FATTER? I didn't think it was possible!
+		PlayerOverweight2: Don't get too close to my fish! You might eat them.
+		PlayerOverweight3: Do you float on water like that?
+		PlayerOverweight4: It's {0}! I can always tell from the stomping.
+		PlayerOverweight5: I once caught a fish that was almost as big as you are. It's true!
+		PlayerOverweight6: Do you just jump in the water and pick up the fish that fly out?
+		PlayerOverweight7: It's like looking in one of those funhouse mirrors... Except I don't look like you at all. Thank god!
+		PlayerFat: You've gotten wider than you are tall. Congrats!
+	}
+
+	GoblinTinkerer: {
+		PlayerFat: We goblins are all born of a Queen, who looks... well, not dissimilar from you at present. I had thought that your kind had no queens, was I misinformed?
+		PlayerMorbidlyObese: My compliments on your impressive figure, {0}.
+	}
+
+	Pirate: {
+		PlayerObese: Tis an early grave ye be settin' a course for, matey.
+		PlayerEncumbered: I'll never understan' the ways of ye landlubbers, arrr...
+	}
+
+	Santa.PlayerChubby: I see that you're getting in the holiday spirit yourself. Ho, ho, ho!
+
+	Tavernkeep: {
+		PlayerChubby1: Ah, there’s my favorite customer!
+		PlayerChubby2: Would you do me a favor? Just, ah, turn around in a circle.
+		PlayerChubby3: I have a little wine I've been saving if you'd like some. Some chocolates, too.
+		PlayerChubby4: Come back soon, hot stuff.
+		PlayerFat: Hmm... hello, {0}.
+		PlayerMorbidlyObese: Look, I'm sorry if I'm the reason you started this, okay? This is too much.
+		PlayerEncumbered1: You just come around to mess with me, don't you?
+		PlayerEncumbered2: Let me guess, tiny. A small glass of water?
+	}
+
+	Golfer: {
+		PlayerChubby1: I have a great set of low-impact warmup exercises. Would you like me to write it down for you?
+		PlayerChubby2: A well-kept body makes for a well-kept mind.
+		PlayerChubby3: Do you like dumplings? I know a great recipe for low-calorie veggie dumplings.
+		PlayerObese1: Have you lost weight? I really think you have!
+		PlayerObese2: It's never too late, you know. I just hate to see you give up on yourself.
+	}
+
+	WitchDoctor: {
+		PlayerOverweight: Are you in need of a remedy?
+		PlayerMorbidlyObese1: Yes, I have seen such a thing before--in executions by honey. You must have exceptional vitality, to survive this.
+		PlayerMorbidlyObese2: Perhaps some potion could reverse your state... if that is your desire. You are intimidating, this way.
+		PlayerEncumbered: It would be unwise of me to dismiss a warrior whose path seems unconventional.
+	}
+
+	Painter: {
+		PlayerFat1: Uh... what was I saying?
+		PlayerFat2: Right! Paint! Yes. Paint.
+		PlayerFat3: Hmmm...
+		PlayerMorbidlyObese1: I'll be seeing you round. Um, around.
+		PlayerMorbidlyObese2: I always say pairing those colors is a HUGE mistake... Did that come out wrong?
+		PlayerEncumbered1: Oh... good god.
+		PlayerEncumbered2: Uh... Could you move back a little?
+	}
+
+	ArmsDealer: {
+		PlayerChubby: There’s something different about you, but I can’t quite put my finger on it.
+		PlayerFat1: Woof… you’re getting to be quite the sight, pal.
+		PlayerFat2: I bet you can hook me up with some sugar… like, actual sugar. I get tired of meat.
+		PlayerMorbidlyObese1: Live your truth, buddy. Between you and me, I’ve got a stash of drawings of chicks with wings.
+		PlayerMorbidlyObese2: I’m impressed you got inside, to be honest.
+		PlayerEncumbered1: It's got firepower, but if you couldn’t hit the broad side of {0} with it. ...oh, just a phrase I coined. You like it?
+		PlayerEncumbered2: Are you in the market for a comically large gun? Or are you thinking, a really tiny one?
+	}
+
+	Stylist: {
+		PlayerOverweight1: I think it’s silly to judge, when you’re the one protecting us… What have I heard? Oh, nothing.
+		PlayerOverweight2: Hmm… guess I need to upgrade my chair again…
+		PlayerOverweight3: I have to say, this is a terrible time to be letting yourself go.
+		PlayerMorbidlyObese1: You’ll be looking--*snort*--great, in no time.
+		PlayerMorbidlyObese2: You’d better be tipping well if I have to put up with this.
+		PlayerMorbidlyObese3: No, I don’t even want to know why. I’m just curious HOW.
+	}
+
+	PartyGirl: {
+		PlayerChubby: Oh…? Oh my gosh, congrats, {0}!
+		PlayerOverweight: I’m preparing an extra cheese platter just for you, {0}! Are you excited?
+		PlayerObese1: That bass is thumping!… no, wait, it’s only {0}.
+		PlayerObese2: You really know how to enjoy yourself. I like that!
+		PlayerMorbidlyObese: I got an extra cheese wheel just for you, {0}! Are you excited?
+	}
+
+	Clothier: {
+		PlayerChubby1: Mmm, that’s right… I was going to have meatballs for dinner.
+		PlayerChubby2: Your duds are looking tight there. Time for another sizing?
+		PlayerOverweight: My special skill is guessing weights. I’m thinking… {0}.
+		PlayerFat1: I had a cousin that looked sorta like you do. He would make sandwiches out of other sandwiches…
+		PlayerFat2: Seeing you always makes me feel hungry, somehow. Maybe it’s the… gratitude.
+		PlayerMorbidlyObese1: Now that’s a damn fine tailoring job, if I do say so myself.
+		PlayerMorbidlyObese2: Maybe another snack wouldn’t hurt… I spent an awful long time livin’ on nothin’ but spiderwebs.
+		PlayerEncumbered: Well, if it isn’t the reason I’m becoming an expert in specialty sizes.
+	}
+
+	SkeletonMerchant: {
+		PlayerOverweight1: I used to be a bit of a porker myself when I was alive… it’s true!
+		PlayerOverweight2: I was going to make a ‘big bones’ joke, but I think I’d rather keep my dignity.
+		PlayerOverweight3: By the looks of it, you’ve got more than enough flesh for the both of us.
+		PlayerObese: I used to be a bit of a porker myself when I was alive… well, not nearly that much.
+	}
+
+	Mechanic: {
+		PlayerChubby1: You look tired. Sit down for a minute if you need, alright?
+		PlayerChubby2: Careful where you step, I have some breakable parts on the floor in here.
+		PlayerFat1: Can you mark on this map what you’ve done over the last few days? I want to narrow down triggers for your, um, condition.
+		PlayerFat2: Oh god… Could it be contagious?
+		PlayerMorbidlyObese: There’s no point in being tactful about it, huh? It’s okay, {0}. It’s not your fault.
+	}
+
+	Steampunker: {
+		PlayerChubby: Hrm… good day, {0}.
+		PlayerFat: …
+		PlayerObese: Criminy…
+	}
+
+	Truffle: {
+		PlayerOverweight: Huh, you've grown. Is that a good thing?
+		PlayerMorbidlyObese: Interesting. When I have a caloric surplus, I become taller, not broader.
+	}
+
+	Cyborg: {
+		PlayerOverweight: Your physical structure appears to be changing in a suboptimal manner. I suggest that you expediently rectify this.
+		PlayerMorbidlyObese: Your form has been significantly modified from its original state. I do not understand. Is your biology compromised?
+	}
+
+	Princess.PlayerBarelyMobile: If something makes you truly happy, that’s all that matters! I’m happy for you too.
+
+	TaxCollector: {
+		PlayerChubby1: It’s certainly plain to see what you do with all this funding.
+		PlayerChubby2: A little honest work of your own wouldn’t kill you, you know.
+		PlayerChubby3: Temperance is a virtue. Don’t say I didn’t warn you.
+		PlayerObese1: Do my eyes deceive me…?
+		PlayerObese2: Well! I suppose I should be honored you could muster the effort to visit me in person.
+		PlayerObese3: If you break anything of mine I’ll be deducting it from your takings.
+		PlayerBarelyMobile: I may not understand you, but I’ll admit, you certainly seem to know what you want in this life.
+	}
+
+	TravelingMerchant: {
+		PlayerMorbidlyObese: I’ve seen some peculiar sights in my travels, but this is a first for me.
+		PlayerBarelyMobile: Lean down here for a moment, my friend… what sort of magic have you used, and have you any more? I know of a buyer or two.
 	}
 }
 
@@ -1976,10 +1890,6 @@ Bestiary: {
 	Skeleborer: Sometimes large amounts of ectoplasm coalesce, and come to life! She's haunted by the screaming of thousands of souls, but she doesn't really care.
 	EncumberedStatue: A statue that appears to be home to a ghost. Despite being unable to move, it seems content.
 	OverindulgentStatue: A haunted statue with exaggerated proportions. Not much else to say about it, really.
-	LardDarter: Yet another beast from the depths of this world's impurities, it appears to secrete thick layers of lard to use as a makeshift helmet.
-	CorpulentZombie: On rare occasion, Lardlings will infect zombies and direct their bodies to produce lard, impairing their movement and causing their bodies to swell. The Lardling will return to the zombie once it is immobile, and consume it for reproduction.
-	Lardling: Vile, lard-based creatures have begun infesting this world in the past few years. This one appears to eat the insides of corpses, then reproduce by division after accumulating enough mass.
-	LardZombie: An infected zombie housing a Lardling that is actively reproducing. Disgusting.
 }
 
 Conditions.BlackRiderDev: Be super awesome cool
@@ -1989,11 +1899,6 @@ DeathReason.Milkmaid: Next time listen, honey.
 GlobalItem: {
 	Disabled: "[c/963232:Disabled by {0}]"
 	Ineffective: "[c/963232:Less effective when paired with {0}]"
-	Growth:
-		'''
-		[c/FF99FF:There are crystalline sugar growths on the tool]
-		Right click to consume
-		'''
 }
 
 Emotes: {
@@ -2045,23 +1950,16 @@ Achievements: {
 
 	Playtime: {
 		FriendlyName: Playtime!
-		Description: Have the {$NPCs.OverflowingMimic.DisplayName} 'play with' a boss.
+		Description: Have the Overflowing Mimic 'play with' a boss.
 	}
 
 	ImBigger: {
 		FriendlyName: I'm Bigger
-		Description: Defeat {$NPCName.KingSlime} while at weight level Blob.
+		Description: Defeat King Slime while at weight level Blob.
 	}
 
 	LetsGetPhysical: {
 		FriendlyName: Let's Get Physical!
 		Description: Mount a {$Items.Treadmill.DisplayName} while wearing the full Yoga Armor set.
 	}
-
-	Help: {
-		FriendlyName: Help!
-		Description: Become immobile!
-	}
 }
-
-RecipeGroups.EvilPowder: Evil Powder

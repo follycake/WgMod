@@ -39,10 +39,38 @@ public class DryadDialogNPC : GlobalNPC
         WeightedRandom<string> chat = new();
         chat.Add(finalChat);
 
-        if (stage >= WeightStage.Chubby)
-            chat.Add(GetText("PlayerStage" + stage, player.Male ? "moobs" : "boobs"));
+        if (stage == WeightStage.Chubby)
+            chat.Add(GetText("PlayerStage1"));
+        if (stage == WeightStage.Overweight)
+            chat.Add(GetText("PlayerStage2"));
+        if (stage == WeightStage.Fat)
+        {
+            chat.Add(GetText("PlayerFat1"));
+            chat.Add(GetText("PlayerFat2"));
+        }
+        if (stage == WeightStage.Obese)
+        {
+            chat.Add(GetText("PlayerObese1"));
+            chat.Add(GetText("PlayerObese2"));
+        }
+        if (stage == WeightStage.MorbidlyObese)
+        {
+            chat.Add(GetText("PlayerMorbidlyObese1"));
+            chat.Add(GetText("PlayerMorbidlyObese2"));
+        }
+        if (stage == WeightStage.BarelyMobile)
+            chat.Add(GetText("PlayerStage6"));
+        if (stage == WeightStage.Encumbered)
+            chat.Add(GetText("PlayerStage7"));
+        if (stage == WeightStage.Immobile)
+            chat.Add(GetText("PlayerStage8"));
+        if (stage == WeightStage.Blob)
+            chat.Add(GetText("PlayerStage9", player.Male ? "moobs" : "boobs"));
         if (stage >= WeightStage.Obese)
-            chat.Add(GetText("PlayerObesePlus"));
+        {
+            chat.Add(GetText("PlayerObesePlus1"));
+            chat.Add(GetText("PlayerObesePlus2"));
+        }
         if (stage >= WeightStage.MorbidlyObese)
             chat.Add(GetText("PlayerMorbidlyObesePlus"));
         if (stage >= WeightStage.Encumbered)
@@ -61,7 +89,10 @@ public class DryadDialogNPC : GlobalNPC
                     chat.Add(GetText("FatPlayerFatNurse", GetName(nurse)));
             }
             if (player.ZoneJungle)
-                chat.Add(GetText("FatJungle"));
+            {
+            chat.Add(GetText("FatJungle1"));
+            chat.Add(GetText("FatJungle2"));
+              }
             if (player.ZoneDesert)
                 chat.Add(GetText("FatDesert"));
             if (stage >= WeightStage.Chubby)
