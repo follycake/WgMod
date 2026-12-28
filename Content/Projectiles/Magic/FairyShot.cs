@@ -8,12 +8,18 @@ namespace WgMod.Content.Projectiles.Magic;
 
 public class FairyShot : ModProjectile
 {
+    public override void SetStaticDefaults()
+    {
+        ProjectileID.Sets.MinionTargettingFeature[Type] = true;
+        ProjectileID.Sets.CultistIsResistantTo[Type] = true;
+    }
+
     public override void SetDefaults()
     {
         Projectile.width = 16;
         Projectile.height = 16;
         Projectile.friendly = true;
-        Projectile.DamageType = DamageClass.Magic;
+        Projectile.DamageType = DamageClass.MagicSummonHybrid;
         Projectile.penetrate = 3;
         Projectile.timeLeft = 600;
     }

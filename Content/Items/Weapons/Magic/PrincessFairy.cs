@@ -10,7 +10,8 @@ public class PrincessFairy : ModItem
 {
     const float Range = 2000f;
 
-    const int CooldownMax = 2 * 60;
+    const int FrameCount = 4;
+    const int CooldownMax = 60;
 
     int _cooldown = CooldownMax;
 
@@ -25,14 +26,14 @@ public class PrincessFairy : ModItem
         Item.useStyle = ItemUseStyleID.HoldUp;
         Item.autoReuse = true;
 
-        Item.DamageType = DamageClass.Ranged;
-        Item.damage = 35;
+        Item.DamageType = DamageClass.MagicSummonHybrid;
+        Item.damage = 24;
         Item.knockBack = 6f;
         Item.noMelee = true;
-        Item.mana = 50;
+        Item.mana = 10;
 
         Item.shoot = ModContent.ProjectileType<FairyShot>();
-        Item.shootSpeed = 12f;
+        Item.shootSpeed = 16f;
     }
 
     public override void ModifyManaCost(Player player, ref float reduce, ref float mult)
@@ -62,7 +63,8 @@ public class PrincessFairy : ModItem
         _cooldown = 0;
 
         float length = velocity.Length();
-        float targetAngle = position.AngleTo(closestNPC.Center);
+        float travelTime = player.Center.Distance(closestNPC.Center) / Item.shootSpeed;
+        float targetAngle = position.AngleTo(closestNPC.Center + (closestNPC.velocity * travelTime));
 
         velocity = velocity.ToRotation().AngleTowards(targetAngle, MathHelper.ToRadians(360)).ToRotationVector2() * length;
     }
@@ -70,6 +72,12 @@ public class PrincessFairy : ModItem
     public static NPC FindClosestNPC(Player owner, float maxDetectDistance, out NPC closestNPC)
     {
         closestNPC = null;
+
+        if (owner.HasMinionAttackTargetNPC)
+        {
+            closestNPC = Main.npc[owner.MinionAttackTargetNPC];
+            return closestNPC;
+        }
 
         float sqrMaxDetectDistance = maxDetectDistance * maxDetectDistance;
 
