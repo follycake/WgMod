@@ -3,11 +3,14 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.Events;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.GameContent.Personalities;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.Utilities;
+using WgMod.Common.Configs;
+using WgMod.Common.GlobalNPCs;
 using WgMod.Common.Systems;
 using WgMod.Content.Items.Consumables;
 using WgMod.Content.Items.Weapons.Ranged;
@@ -16,10 +19,9 @@ using WgMod.Content.Projectiles;
 namespace WgMod.Content.NPCs.TownNPCs.GroundedHarpy;
 
 [AutoloadHead]
-
 [Credit(ProjectRole.Programmer, Contributor.maimaichubs)]
 [Credit(ProjectRole.Artist, Contributor.sinnerdrip)]
-public class GroundedHarpyNPC : ModNPC
+public class GroundedHarpy : ModNPC
 {
     public override string Texture => "WgMod/Content/NPCs/TownNPCs/GroundedHarpy/GroundedHarpy";
 
@@ -68,7 +70,6 @@ public class GroundedHarpyNPC : ModNPC
 
         AnimationType = NPCID.Guide;
 
-
         if (Main.masterMode)
         {
             NPC.damage = 75;
@@ -101,7 +102,7 @@ public class GroundedHarpyNPC : ModNPC
     {
         bestiaryEntry.Info.AddRange([
             BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
-            new FlavorTextBestiaryInfoElement("Mods.WgMod.Bestiary.GroundedHarpy"),
+            new FlavorTextBestiaryInfoElement("Mods.WgMod.Bestiary.GroundedHarpy")
         ]);
     }
 
@@ -125,7 +126,7 @@ public class GroundedHarpyNPC : ModNPC
             "Kingfisher", "Hoopoe", "Griffin", "Cockatrice", "Ra", "Thoth",
             "Horus", "Axex", "Zu", "Huma", "Odin", "Cher Ami",
             "Thunderbird", "Ibis", "Raven", "Athena", "Daffy", "Illo",
-            "Ceen", "Issot", "Quassice", "Zhonu", "Qhueen", "Obeth",
+            "Ceen", "Issot", "Quassice", "Zhonu", "Qhueen", "Obeth"
         ];
     }
 
@@ -227,7 +228,7 @@ public class GroundedHarpyNPC : ModNPC
 
     public override void AddShops()
     {
-        var harpyShop = new NPCShop(Type, HarpyShop)
+        NPCShop harpyShop = new NPCShop(Type, HarpyShop)
             .Add(ModContent.ItemType<HarpyStormbow>(), Condition.DownedSkeletron)
             .Add(ModContent.ItemType<HornOfMore>(), Condition.DownedEowOrBoc)
             .Add(new Item(ItemID.CreativeWings) { shopCustomPrice = Item.buyPrice(gold: 30) })
@@ -278,5 +279,24 @@ public class GroundedHarpyNPC : ModNPC
         multiplier = 6f;
         randomOffset = 1f;
         gravityCorrection = 5f;
+    }
+
+    public override void HitEffect(NPC.HitInfo hit)
+    {
+        if (!WgClientConfig.Instance.DisableGoreForCertainNPCs)
+        {
+            if (!NPC.TryGetGlobalNPC(out GoreGlobalNPC gg))
+                return;
+            gg.TownNPCDustAndGore(NPC, Name, DustID.Blood);
+        }
+        else
+        {
+            // Custom safe particles
+        }
+    }
+
+    public override void ModifyNPCLoot(NPCLoot npcLoot)
+    {
+        npcLoot.Add(ItemDropRule.Common(ItemID.ChickenNugget, 1));
     }
 }

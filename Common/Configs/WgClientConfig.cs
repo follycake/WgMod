@@ -23,15 +23,24 @@ public class WgClientConfig : ModConfig
     [Slider, DrawTicks, Range(WeightStage.Regular, WeightStage.Max), DefaultValue(WeightStage.Max)]
     public int StageCap;
 
+    [DefaultValue(true)]
+    public bool EnableFatMessages;
+
     [Header("Visual")]
     [DefaultValue(false)]
     public bool DisableJiggle;
+
+    [DefaultValue(false)]
+    public bool DisableAdvancedJiggle;
 
     [DefaultValue(false)]
     public bool DisableUVClothes;
 
     [DefaultValue(true)]
     public bool ShowCredits;
+
+    [DefaultValue(false)]
+    public bool DisableGoreForCertainNPCs;
 
     [Header("Volume")]
     [Slider, DrawTicks, Increment(10), Range(0, 100), DefaultValue(100)]

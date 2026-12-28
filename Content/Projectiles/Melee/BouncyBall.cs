@@ -46,21 +46,14 @@ public class BouncyBall : ModProjectile
         }
 
         if (Projectile.velocity.Y > 16f)
-        {
             Projectile.velocity.Y = 16f;
-        }
 
         float maxDetectRadius = 400f;
 
-        if (HomingTarget == null)
-        {
-            HomingTarget = FindClosestNPC(maxDetectRadius);
-        }
+        HomingTarget ??= FindClosestNPC(maxDetectRadius);
 
         if (HomingTarget != null && !IsValidTarget(HomingTarget))
-        {
             HomingTarget = null;
-        }
     }
 
     public NPC FindClosestNPC(float maxDetectDistance)
@@ -69,14 +62,11 @@ public class BouncyBall : ModProjectile
 
         float sqrMaxDetectDistance = maxDetectDistance * maxDetectDistance;
 
-        foreach (var target in Main.ActiveNPCs)
+        foreach (NPC target in Main.ActiveNPCs)
         {
             if (IsValidTarget(target))
             {
-                float sqrDistanceToTarget = Vector2.DistanceSquared(
-                    target.Center,
-                    Projectile.Center
-                );
+                float sqrDistanceToTarget = Vector2.DistanceSquared(target.Center, Projectile.Center);
 
                 if (sqrDistanceToTarget < sqrMaxDetectDistance)
                 {
@@ -91,34 +81,20 @@ public class BouncyBall : ModProjectile
 
     public bool IsValidTarget(NPC target)
     {
-        return target.CanBeChasedBy()
-            && Collision.CanHit(
-                Projectile.Center,
-                1,
-                1,
-                target.position,
-                target.width,
-                target.height
-            );
+        return target.CanBeChasedBy() && Collision.CanHit(Projectile.Center, 1, 1, target.position, target.width, target.height);
     }
 
     public override bool OnTileCollide(Vector2 oldVelocity)
     {
         Projectile.penetrate--;
         if (Projectile.penetrate <= 0)
-        {
             Projectile.Kill();
-        }
         else if (HomingTarget != null)
         {
             float length = Projectile.velocity.Length();
             float targetAngle = Projectile.AngleTo(HomingTarget.Center);
 
-            Projectile.velocity =
-                Projectile
-                    .velocity.ToRotation()
-                    .AngleTowards(targetAngle, MathHelper.ToRadians(360))
-                    .ToRotationVector2() * length;
+            Projectile.velocity = Projectile.velocity.ToRotation().AngleTowards(targetAngle, MathHelper.ToRadians(360)).ToRotationVector2() * length;
             Projectile.velocity.Y += -oldVelocity.Y * 0.5f;
         }
         else
@@ -126,27 +102,14 @@ public class BouncyBall : ModProjectile
             SoundEngine.PlaySound(SoundID.Item10, Projectile.position);
 
             if (Math.Abs(Projectile.velocity.X - oldVelocity.X) > float.Epsilon)
-            {
                 Projectile.velocity.X = -oldVelocity.X;
-            }
 
             if (Math.Abs(Projectile.velocity.Y - oldVelocity.Y) > float.Epsilon)
-            {
                 Projectile.velocity.Y = -oldVelocity.Y * 0.9f;
-            }
+
             for (int i = 0; i < 5; i++)
             {
-                Dust cute = Dust.NewDustDirect(
-                    Projectile.position,
-                    12,
-                    12,
-                    ModContent.DustType<CutieHeart>(),
-                    0,
-                    0,
-                    100,
-                    default,
-                    1
-                );
+                Dust cute = Dust.NewDustDirect(Projectile.position, 12, 12, ModContent.DustType<CutieHeart>(), 0, 0, 100, default, 1);
                 cute.noGravity = true;
             }
         }
@@ -166,17 +129,7 @@ public class BouncyBall : ModProjectile
 
         for (int i = 0; i < 5; i++)
         {
-            Dust cute = Dust.NewDustDirect(
-                Projectile.position,
-                12,
-                12,
-                ModContent.DustType<CutieHeart>(),
-                0,
-                0,
-                100,
-                default,
-                1
-            );
+            Dust cute = Dust.NewDustDirect(Projectile.position, 12, 12, ModContent.DustType<CutieHeart>(), 0, 0, 100, default, 1);
             cute.noGravity = true;
         }
 
@@ -202,19 +155,11 @@ public class BouncyBall : ModProjectile
     {
         Projectile.PrepareBombToBlow();
         SoundEngine.PlaySound(SoundID.Item14, Projectile.position);
+
         for (int i = 0; i < 50; i++)
         {
-            Dust cute = Dust.NewDustDirect(
-                Projectile.position,
-                77,
-                77,
-                DustID.GemRuby,
-                0,
-                0,
-                100,
-                default,
-                1
-            );
+            Dust cute = Dust.NewDustDirect(Projectile.position, 77, 77, DustID.GemRuby, 0, 0, 100, default, 1);
+
             cute.noGravity = true;
         }
     }

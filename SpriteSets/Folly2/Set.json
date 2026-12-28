@@ -1,5 +1,5 @@
 {
-    "Author": "folly",
+    "Author": "folly, enkah",
     "DrawOffsetX": 8,
     "DrawOffsetY": 24,
     "ArmCount": 4,
@@ -8,27 +8,53 @@
             "Name": "Leg",
             "Type": "Legs",
             "Render": "WhenStanding",
-            "LegArmor": true
+            "LegArmor": true,
+            "Physics": true
         },
         {
             "Name": "LegSit",
             "Type": "Legs",
             "Render": "WhenSitting",
-            "LegArmor": true
+            "LegArmor": true,
+            "Physics": true
         },
         {
             "Name": "BackBoob",
-            "Type": "Breasts"
+            "Type": "Breasts",
+            "Render": "FemaleOnly",
+            "Physics": true
+        },
+        {
+            "Name": "BackBoob_Male",
+            "Type": "Breasts",
+            "Render": "MaleOnly",
+            "Physics": true
         },
         {
             "Name": "Belly",
-            "Type": "Belly"
+            "Type": "Belly",
+            "Render": "FemaleOnly",
+            "Physics": true
+        },
+        {
+            "Name": "Belly_Male",
+            "Type": "Belly",
+            "Render": "MaleOnly",
+            "Physics": true
         }
     ],
     "TopLayers": [
         {
             "Name": "FrontBoob",
-            "Type": "Breasts"
+            "Type": "Breasts",
+            "Render": "FemaleOnly",
+            "Physics": true
+        },
+        {
+            "Name": "FrontBoob_Male",
+            "Type": "Breasts",
+            "Render": "MaleOnly",
+            "Physics": true
         }
     ],
     "HeadLayers": [

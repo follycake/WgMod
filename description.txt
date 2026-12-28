@@ -23,6 +23,8 @@ Discord tags of the people that helped make this possible
 - @robinn9283 (Item sprites)
 - @magicalmoondust_ (Item sprites)
 - @alphas0 (Code for Gain Tosser)
+[c/C42254:Special thanks]
+- @SkeleSoda on Twitter for letting us use his fat translator code
 
 [c/EFBF00:Full credits]
 [wgmodcred:0]

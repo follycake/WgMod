@@ -9,6 +9,8 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.Utilities;
+using WgMod.Common.Configs;
+using WgMod.Common.GlobalNPCs;
 using WgMod.Common.Systems;
 using WgMod.Content.Items.Consumables.Potions.WeightGainPotions;
 using WgMod.Content.Items.Consumables.Potions.WeightLossPotions;
@@ -17,10 +19,9 @@ using WgMod.Content.Items.Placeable.Furniture.Barn;
 namespace WgMod.Content.NPCs.TownNPCs.Milkmaid;
 
 [AutoloadHead]
-
 [Credit(ProjectRole.Programmer, Contributor.maimaichubs)]
 [Credit(ProjectRole.Artist, Contributor._d_u_m_m_y_)]
-public class MilkmaidNPC : ModNPC
+public class Milkmaid : ModNPC
 {
     public override string Texture => "WgMod/Content/NPCs/TownNPCs/Milkmaid/Milkmaid";
 
@@ -86,7 +87,7 @@ public class MilkmaidNPC : ModNPC
     {
         bestiaryEntry.Info.AddRange([
             BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Surface,
-            new FlavorTextBestiaryInfoElement("Mods.WgMod.Bestiary.Milkmaid"),
+            new FlavorTextBestiaryInfoElement("Mods.WgMod.Bestiary.Milkmaid")
         ]);
     }
 
@@ -110,7 +111,7 @@ public class MilkmaidNPC : ModNPC
             "Meadow", "Star", "Buttercup", "Clarabelle", "Maple", "Gertrude",
             "Bella", "Babe", "Gladys", "Otis", "Pauline", "Penny",
             "Ferdinand", "Minos", "Chillingham", "Bagbury", "Helios", "Taurus",
-            "Dionysus", "Hera", "Mars", "Neptune", "Vulcan", "Selene",
+            "Dionysus", "Hera", "Mars", "Neptune", "Vulcan", "Selene"
         ];
     }
 
@@ -131,10 +132,12 @@ public class MilkmaidNPC : ModNPC
             chat.Add(Language.GetTextValue("Mods.WgMod.Dialogue.Milkmaid.BloodMoonDialogue3")); // "Not enough milk for ya? Too bad."
         }
         else if (NPC.loveStruck)
+        {
             if (!player.Male)
                 chat.Add(Language.GetTextValue("Mods.WgMod.Dialogue.Milkmaid.LoveStruckDialogue1")); // "Mroo~ Why don't ya come meet me behind my barn, hun~?"
             else
                 chat.Add(Language.GetTextValue("Mods.WgMod.Dialogue.Milkmaid.LoveStruckDialogue2")); // "Mmph... I think I'm in heat all of a sudden... Can ya give me some alone time?"
+        }
         else if (NPC.homeless)
         {
             chat.Add(Language.GetTextValue("Mods.WgMod.Dialogue.Milkmaid.HomelessDialogue1")); // "Have ya got a spare barn I can crash in?"
@@ -205,9 +208,7 @@ public class MilkmaidNPC : ModNPC
         string bloodMoon = "";
 
         if (firstButton)
-        {
             shop = MilkmaidShop;
-        }
         else
         {
             if (Main.bloodMoon)
@@ -256,7 +257,7 @@ public class MilkmaidNPC : ModNPC
 
     public override void AddShops()
     {
-        var milkyShop = new NPCShop(Type, MilkmaidShop)
+        NPCShop milkyShop = new NPCShop(Type, MilkmaidShop)
             .Add(ModContent.ItemType<BarnWorktable>())
             .Add(ItemID.MilkCarton)
             .Add(ModContent.ItemType<LesserWeightGainPotion>())
@@ -306,5 +307,19 @@ public class MilkmaidNPC : ModNPC
     public override void SaveData(TagCompound tag)
     {
         tag[nameof(milkedToday)] = milkedToday;
+    }
+
+    public override void HitEffect(NPC.HitInfo hit)
+    {
+        if (!WgClientConfig.Instance.DisableGoreForCertainNPCs)
+        {
+            if (!NPC.TryGetGlobalNPC(out GoreGlobalNPC gg))
+                return;
+            gg.TownNPCDustAndGore(NPC, Name, DustID.Blood);
+        }
+        else
+        {
+            // Custom safe particles
+        }
     }
 }

@@ -12,41 +12,42 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.Utilities;
+using WgMod.Common.Configs;
+using WgMod.Common.GlobalNPCs;
 using WgMod.Common.Systems;
 using WgMod.Content.Projectiles;
 
 namespace WgMod.Content.NPCs.TownNPCs.OverflowingMimic;
 
 [AutoloadHead]
-
 [Credit(ProjectRole.Programmer, Contributor.maimaichubs)]
 [Credit(ProjectRole.Artist, Contributor.follycake)]
-public class OverflowingMimicNPC : ModNPC
+public class OverflowingMimic : ModNPC
 {
-    public static int _headIndexGold;
-    public static int _headIndexIce;
-    public static int _headIndexShadow;
-    public static int _headIndexGolden;
-    public static int _headIndexDeadMan;
+    public static int headIndexGold;
+    public static int headIndexIce;
+    public static int headIndexShadow;
+    public static int headIndexGolden;
+    public static int headIndexDeadMan;
 
     /// <summary> How long it's been since her last jump. </summary>
-    public int _jumpCooldown = 0;
+    int _jumpCooldown = 0;
     /// <summary> The cooldown between each jump. </summary>
-    public static int _jumpCooldownMax = 60;
+    static readonly int _jumpCooldownMax = 60;
     /// <summary> Whether or not she wants to slow down. </summary>
-    public bool _jumpStop = false;
+    bool _jumpStop = false;
     /// <summary> Her average speed. </summary>
-    public static float _jumpSpeed = 5f;
+    static readonly float _jumpSpeed = 5f;
 
     static ITownNPCProfile _overflowingMimicProfile;
 
     public override void Load()
     {
-        _headIndexGold = Mod.AddNPCHeadTexture(Type, $"{Texture}_Gold_Head");
-        _headIndexIce = Mod.AddNPCHeadTexture(Type, $"{Texture}_Ice_Head");
-        _headIndexShadow = Mod.AddNPCHeadTexture(Type, $"{Texture}_Shadow_Head");
-        _headIndexGolden = Mod.AddNPCHeadTexture(Type, $"{Texture}_Golden_Head");
-        _headIndexDeadMan = Mod.AddNPCHeadTexture(Type, $"{Texture}_DeadMan_Head");
+        headIndexGold = Mod.AddNPCHeadTexture(Type, $"{Texture}_Gold_Head");
+        headIndexIce = Mod.AddNPCHeadTexture(Type, $"{Texture}_Ice_Head");
+        headIndexShadow = Mod.AddNPCHeadTexture(Type, $"{Texture}_Shadow_Head");
+        headIndexGolden = Mod.AddNPCHeadTexture(Type, $"{Texture}_Golden_Head");
+        headIndexDeadMan = Mod.AddNPCHeadTexture(Type, $"{Texture}_DeadMan_Head");
     }
 
     public override string Texture => "WgMod/Content/NPCs/TownNPCs/OverflowingMimic/OverflowingMimic";
@@ -159,7 +160,7 @@ public class OverflowingMimicNPC : ModNPC
     {
         bestiaryEntry.Info.AddRange([
             BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.Caverns,
-            new FlavorTextBestiaryInfoElement("Mods.WgMod.Bestiary.OverflowingMimic"),
+            new FlavorTextBestiaryInfoElement("Mods.WgMod.Bestiary.OverflowingMimic")
         ]);
     }
 
@@ -188,7 +189,7 @@ public class OverflowingMimicNPC : ModNPC
             "Trunk", "Wolfert", "Decebalus", "Alaric", "Forrest", "Kidd",
             "Jewel", "Pearl", "Loot", "Gold", "Booty", "Glory",
             "Prize", "Stash", "Cache", "Reserve", "Stock", "Osiris",
-            "Ark", "Koshchei", "Gygax", "Greenwood", "Detwiler", "Rowland",
+            "Ark", "Koshchei", "Gygax", "Greenwood", "Detwiler", "Rowland"
         ];
     }
 
@@ -198,7 +199,7 @@ public class OverflowingMimicNPC : ModNPC
 
         WeightedRandom<string> chat = new();
 
-        string overflowingMimic = Main.npc[NPC.FindFirstNPC(ModContent.NPCType<OverflowingMimicNPC>())].GivenName;
+        string overflowingMimic = Main.npc[NPC.FindFirstNPC(ModContent.NPCType<OverflowingMimic>())].GivenName;
         string player = Main.LocalPlayer.name;
 
         if (Main.bloodMoon)
@@ -229,13 +230,9 @@ public class OverflowingMimicNPC : ModNPC
                 chat.Add(Language.GetTextValue("Mods.WgMod.Dialogue.OverflowingMimic.StormDialogue2", overflowingMimic), 10); // "AH! RUN AWAY!"
             }
             else if (Main.dayTime)
-            {
                 chat.Add(Language.GetTextValue("Mods.WgMod.Dialogue.OverflowingMimic.DayDialogue1", overflowingMimic)); // "Pretty day! Full of play!"
-            }
             else
-            {
                 chat.Add(Language.GetTextValue("Mods.WgMod.Dialogue.OverflowingMimic.NightDialogue1", overflowingMimic)); // "{0} love nighttime, so many friends out to play!"
-            }
 
             if (Main.IsItAHappyWindyDay)
             {
@@ -280,6 +277,7 @@ public class OverflowingMimicNPC : ModNPC
         if (firstButton)
             shop = MimicShop;
     }
+
     static Item ItemMult(int type, int times = 2)
     {
         Item item = new(type);
@@ -289,53 +287,53 @@ public class OverflowingMimicNPC : ModNPC
 
     public override void AddShops()
     {
-        var mimicShop = new NPCShop(Type, MimicShop)
-            // Remix World
-            .Add(ItemMult(ItemID.FlareGun), Condition.PreHardmode, Condition.RemixWorld)
-            .Add(ItemMult(ItemID.Extractinator), Condition.PreHardmode, Condition.RemixWorld)
-            .Add(ItemMult(ItemID.BandofRegeneration), Condition.PreHardmode, Condition.RemixWorld)
-            .Add(ItemMult(ItemID.MagicMirror), Condition.PreHardmode, Condition.RemixWorld)
-            .Add(ItemMult(ItemID.CloudinaBalloon), Condition.PreHardmode, Condition.RemixWorld)
-            .Add(ItemMult(ItemID.HermesBoots), Condition.PreHardmode, Condition.RemixWorld)
-            .Add(ItemMult(ItemID.Mace), Condition.PreHardmode, Condition.RemixWorld)
-            .Add(ItemMult(ItemID.ShoeSpikes), Condition.PreHardmode, Condition.RemixWorld)
-            // Remix World after either evil boss
-            .Add(ItemMult(ItemID.ToySled), Condition.PreHardmode, Condition.RemixWorld, Condition.DownedEowOrBoc)
-            .Add(ItemMult(ItemID.IceBoomerang), Condition.PreHardmode, Condition.RemixWorld, Condition.DownedEowOrBoc)
-            .Add(ItemMult(ItemID.IceBlade), Condition.PreHardmode, Condition.RemixWorld, Condition.DownedEowOrBoc)
-            .Add(ItemMult(ItemID.IceSkates), Condition.PreHardmode, Condition.RemixWorld, Condition.DownedEowOrBoc)
-            .Add(ItemMult(ItemID.BlizzardinaBottle), Condition.PreHardmode, Condition.RemixWorld, Condition.DownedEowOrBoc)
-            .Add(ItemMult(ItemID.FlurryBoots), Condition.PreHardmode, Condition.RemixWorld, Condition.DownedEowOrBoc)
-            .Add(ItemMult(ItemID.SnowballCannon), Condition.PreHardmode, Condition.RemixWorld, Condition.DownedEowOrBoc)
-            // Regular world hardmode
-            .Add(ItemMult(ItemID.DualHook), Condition.Hardmode)
-            .Add(ItemMult(ItemID.MagicDagger), Condition.Hardmode)
-            .Add(ItemMult(ItemID.PhilosophersStone), Condition.Hardmode)
-            .Add(ItemMult(ItemID.TitanGlove), Condition.Hardmode)
-            .Add(ItemMult(ItemID.StarCloak), Condition.Hardmode)
-            .Add(ItemMult(ItemID.CrossNecklace), Condition.Hardmode)
-            // After any mech boss
-            .Add(ItemMult(ItemID.ToySled), Condition.DownedMechBossAny)
-            .Add(ItemMult(ItemID.Frostbrand), Condition.DownedMechBossAny)
-            .Add(ItemMult(ItemID.FlowerofFrost), Condition.DownedMechBossAny)
-            .Add(ItemMult(ItemID.IceBow), Condition.DownedMechBossAny)
-            // On a corrupt world after every mech boss
-            .Add(ItemMult(ItemID.ClingerStaff), Condition.CorruptWorld, Condition.DownedMechBossAll)
-            .Add(ItemMult(ItemID.DartRifle), Condition.CorruptWorld, Condition.DownedMechBossAll)
-            .Add(ItemMult(ItemID.ChainGuillotines), Condition.CorruptWorld, Condition.DownedMechBossAll)
-            .Add(ItemMult(ItemID.PutridScent), Condition.CorruptWorld, Condition.DownedMechBossAll)
-            .Add(ItemMult(ItemID.WormHook), Condition.CorruptWorld, Condition.DownedMechBossAll)
-            // On a Crimson world after every mech boss
-            .Add(ItemMult(ItemID.SoulDrain), Condition.CrimsonWorld, Condition.DownedMechBossAll)
-            .Add(ItemMult(ItemID.DartPistol), Condition.CrimsonWorld, Condition.DownedMechBossAll)
-            .Add(ItemMult(ItemID.FetidBaghnakhs), Condition.CrimsonWorld, Condition.DownedMechBossAll)
-            .Add(ItemMult(ItemID.FleshKnuckles), Condition.CrimsonWorld, Condition.DownedMechBossAll)
-            .Add(ItemMult(ItemID.TendonHook), Condition.CrimsonWorld, Condition.DownedMechBossAll)
-            // After every mech boss
-            .Add(ItemMult(ItemID.DaedalusStormbow), Condition.DownedMechBossAll)
-            .Add(ItemMult(ItemID.FlyingKnife), Condition.DownedMechBossAll)
-            .Add(ItemMult(ItemID.CrystalVileShard), Condition.DownedMechBossAll)
-            .Add(ItemMult(ItemID.IlluminantHook), Condition.DownedMechBossAll)
+        NPCShop mimicShop = new NPCShop(Type, MimicShop)
+                // Remix World
+                .Add(ItemMult(ItemID.FlareGun), Condition.PreHardmode, Condition.RemixWorld)
+                .Add(ItemMult(ItemID.Extractinator), Condition.PreHardmode, Condition.RemixWorld)
+                .Add(ItemMult(ItemID.BandofRegeneration), Condition.PreHardmode, Condition.RemixWorld)
+                .Add(ItemMult(ItemID.MagicMirror), Condition.PreHardmode, Condition.RemixWorld)
+                .Add(ItemMult(ItemID.CloudinaBalloon), Condition.PreHardmode, Condition.RemixWorld)
+                .Add(ItemMult(ItemID.HermesBoots), Condition.PreHardmode, Condition.RemixWorld)
+                .Add(ItemMult(ItemID.Mace), Condition.PreHardmode, Condition.RemixWorld)
+                .Add(ItemMult(ItemID.ShoeSpikes), Condition.PreHardmode, Condition.RemixWorld)
+                // Remix World after either evil boss
+                .Add(ItemMult(ItemID.ToySled), Condition.PreHardmode, Condition.RemixWorld, Condition.DownedEowOrBoc)
+                .Add(ItemMult(ItemID.IceBoomerang), Condition.PreHardmode, Condition.RemixWorld, Condition.DownedEowOrBoc)
+                .Add(ItemMult(ItemID.IceBlade), Condition.PreHardmode, Condition.RemixWorld, Condition.DownedEowOrBoc)
+                .Add(ItemMult(ItemID.IceSkates), Condition.PreHardmode, Condition.RemixWorld, Condition.DownedEowOrBoc)
+                .Add(ItemMult(ItemID.BlizzardinaBottle), Condition.PreHardmode, Condition.RemixWorld, Condition.DownedEowOrBoc)
+                .Add(ItemMult(ItemID.FlurryBoots), Condition.PreHardmode, Condition.RemixWorld, Condition.DownedEowOrBoc)
+                .Add(ItemMult(ItemID.SnowballCannon), Condition.PreHardmode, Condition.RemixWorld, Condition.DownedEowOrBoc)
+                // Regular world hardmode
+                .Add(ItemMult(ItemID.DualHook), Condition.Hardmode)
+                .Add(ItemMult(ItemID.MagicDagger), Condition.Hardmode)
+                .Add(ItemMult(ItemID.PhilosophersStone), Condition.Hardmode)
+                .Add(ItemMult(ItemID.TitanGlove), Condition.Hardmode)
+                .Add(ItemMult(ItemID.StarCloak), Condition.Hardmode)
+                .Add(ItemMult(ItemID.CrossNecklace), Condition.Hardmode)
+                // After any mech boss
+                .Add(ItemMult(ItemID.ToySled), Condition.DownedMechBossAny)
+                .Add(ItemMult(ItemID.Frostbrand), Condition.DownedMechBossAny)
+                .Add(ItemMult(ItemID.FlowerofFrost), Condition.DownedMechBossAny)
+                .Add(ItemMult(ItemID.IceBow), Condition.DownedMechBossAny)
+                // On a corrupt world after every mech boss
+                .Add(ItemMult(ItemID.ClingerStaff), Condition.CorruptWorld, Condition.DownedMechBossAll)
+                .Add(ItemMult(ItemID.DartRifle), Condition.CorruptWorld, Condition.DownedMechBossAll)
+                .Add(ItemMult(ItemID.ChainGuillotines), Condition.CorruptWorld, Condition.DownedMechBossAll)
+                .Add(ItemMult(ItemID.PutridScent), Condition.CorruptWorld, Condition.DownedMechBossAll)
+                .Add(ItemMult(ItemID.WormHook), Condition.CorruptWorld, Condition.DownedMechBossAll)
+                // On a Crimson world after every mech boss
+                .Add(ItemMult(ItemID.SoulDrain), Condition.CrimsonWorld, Condition.DownedMechBossAll)
+                .Add(ItemMult(ItemID.DartPistol), Condition.CrimsonWorld, Condition.DownedMechBossAll)
+                .Add(ItemMult(ItemID.FetidBaghnakhs), Condition.CrimsonWorld, Condition.DownedMechBossAll)
+                .Add(ItemMult(ItemID.FleshKnuckles), Condition.CrimsonWorld, Condition.DownedMechBossAll)
+                .Add(ItemMult(ItemID.TendonHook), Condition.CrimsonWorld, Condition.DownedMechBossAll)
+                // After every mech boss
+                .Add(ItemMult(ItemID.DaedalusStormbow), Condition.DownedMechBossAll)
+                .Add(ItemMult(ItemID.FlyingKnife), Condition.DownedMechBossAll)
+                .Add(ItemMult(ItemID.CrystalVileShard), Condition.DownedMechBossAll)
+                .Add(ItemMult(ItemID.IlluminantHook), Condition.DownedMechBossAll)
             /* It looks wrong having the semicolon on its own line so I'm adding this to make it less lonely */;
 
         mimicShop.Register();
@@ -371,12 +369,24 @@ public class OverflowingMimicNPC : ModNPC
         }
 
         if (NPC.velocity.Y == 0 && NPC.velocity.X != 0)
-            NPC.velocity.X = 0.1f * NPC.direction;  //*/
+            NPC.velocity.X = 0.1f * NPC.direction; //*/
     }
 
     public override void HitEffect(NPC.HitInfo hit)
     {
-        Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.position, new(0f, 0f), ModContent.ProjectileType<MimicAttack>(), NPC.damage, 5f);
+        if (!WgClientConfig.Instance.DisableGoreForCertainNPCs)
+        {
+            if (!NPC.TryGetGlobalNPC(out GoreGlobalNPC gg))
+                return;
+            gg.TownNPCDustAndGore(NPC, Name, DustID.Blood);
+        }
+        else
+        {
+            // Custom safe particles
+        }
+
+        if (Main.netMode != NetmodeID.MultiplayerClient)
+            Projectile.NewProjectile(NPC.GetSource_FromThis(), NPC.position, new(0f, 0f), ModContent.ProjectileType<MimicAttack>(), NPC.damage, 5f);
     }
 }
 
@@ -419,11 +429,11 @@ public class OverflowingMimicProfile : ITownNPCProfile
         return npc.townNpcVariationIndex switch
         {
             0 => _headIndexWood,
-            1 => OverflowingMimicNPC._headIndexGold,
-            2 => OverflowingMimicNPC._headIndexShadow,
-            3 => OverflowingMimicNPC._headIndexIce,
-            4 => OverflowingMimicNPC._headIndexGolden,
-            5 => OverflowingMimicNPC._headIndexDeadMan,
+            1 => OverflowingMimic.headIndexGold,
+            2 => OverflowingMimic.headIndexShadow,
+            3 => OverflowingMimic.headIndexIce,
+            4 => OverflowingMimic.headIndexGolden,
+            5 => OverflowingMimic.headIndexDeadMan,
             _ => _headIndexWood
         };
     }

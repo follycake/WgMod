@@ -8,7 +8,7 @@ using WgMod.Common.Players;
 using WgMod.Content.Items.Consumables.Potions.WeightGainPotions;
 using WgMod.Content.Items.Consumables.Potions.WeightLossPotions;
 
-namespace WgMod.Content.Projectiles.Melee;
+namespace WgMod.Content.Projectiles.Ranged;
 
 [Credit(ProjectRole.Programmer, Contributor.alphas0)]
 public abstract class WeightPotionProjectile : ModProjectile
@@ -95,7 +95,7 @@ public abstract class WeightPotionProjectile : ModProjectile
         float goreMultiplayer = PotionExplosionRadius / 2;
         for (int g = 0; g < 2; g++)
         {
-            var goreSpawnPosition = new Vector2(Projectile.position.X + Projectile.width / 2 - 24f, Projectile.position.Y + Projectile.height / 2 - 24f);
+            Vector2 goreSpawnPosition = new Vector2(Projectile.position.X + Projectile.width / 2 - 24f, Projectile.position.Y + Projectile.height / 2 - 24f);
             Gore gore = Gore.NewGoreDirect(Projectile.GetSource_FromThis(), goreSpawnPosition, default, Main.rand.Next(61, 64), 1f);
             gore.scale = goreMultiplayer;
             gore.velocity.X += goreMultiplayer;
@@ -142,6 +142,7 @@ public abstract class WeightPotionProjectile : ModProjectile
 
                 int damageDealt = (int)((float)Projectile.damage * Math.Abs(PotionDamageModifier));
                 activeMob.StrikeNPC(activeMob.CalculateHitInfo(damageDealt, dir, crit, Projectile.knockBack, DamageClass.Melee, true, 0));
+                Main.player[Projectile.owner].addDPS(damageDealt);
             }
         }
     }
@@ -226,4 +227,3 @@ public abstract class WeightPotionProjectile : ModProjectile
         public override int SpriteHeight => 32;
     }
 }
-

@@ -11,7 +11,7 @@ public partial class BuffHitPlayer
 {
     readonly int _slimesBuff = BuffID.Slimed;
 
-    readonly HashSet<int> _slimes =
+    public readonly HashSet<int> _slimes =
     [
         NPCID.BlueSlime,
         NPCID.GreenSlime,
@@ -52,7 +52,7 @@ public partial class BuffHitPlayer
         NPCID.QueenSlimeMinionPink,
         NPCID.QueenSlimeMinionPurple,
         NPCID.HoppinJack,
-        NPCID.SlimedZombie,
+        NPCID.SlimedZombie
     ];
 
     readonly HashSet<int> _slimeProjectiles =
@@ -61,7 +61,7 @@ public partial class BuffHitPlayer
         ProjectileID.QueenSlimeGelAttack,
         ProjectileID.QueenSlimeMinionBlueSpike,
         ProjectileID.QueenSlimeMinionPinkBall,
-        ProjectileID.VolatileGelatinBall,
+        ProjectileID.VolatileGelatinBall
     ];
 
     readonly int _beesBuff = ModContent.BuffType<Bloated>();
@@ -92,7 +92,7 @@ public partial class BuffHitPlayer
         NPCID.LittleHornetSpikey,
         NPCID.LittleHornetStingy,
         NPCID.VortexHornet,
-        NPCID.VortexHornetQueen,
+        NPCID.VortexHornetQueen
     ];
 
     readonly HashSet<int> _bloaters =
@@ -119,7 +119,7 @@ public partial class BuffHitPlayer
         ProjectileID.SeedPlantera,
         ProjectileID.PoisonSeedPlantera,
         ProjectileID.ThornBall,
-        ProjectileID.DandelionSeed,
+        ProjectileID.DandelionSeed
     ];
 
     readonly int _feedersBuff = ModContent.BuffType<ForceFed>();
@@ -171,13 +171,14 @@ public partial class BuffHitPlayer
         NPCID.AncientDoom,
         NPCID.BurningSphere,
         NPCID.PresentMimic,
+        NPCID.GingerbreadMan
         ModContent.NPCType<Gorgeist>()
     ];
 
     readonly HashSet<int> _feederProjectiles =
     [
         ProjectileID.DemonSickle,
-        ProjectileID.DemonScythe,
+        ProjectileID.DemonScythe
         ModContent.ProjectileType<TossedFood>(),
     ];
 
@@ -189,6 +190,22 @@ public partial class BuffHitPlayer
         ProjectileID.HallowBossLastingRainbow,
         ProjectileID.FairyQueenLance,
         ProjectileID.FairyQueenSunDance
+    ];
+
+    readonly int _mushroomBuff = ModContent.BuffType<Spored>();
+
+    readonly HashSet<int> _mushrooms =
+    [
+        NPCID.AnomuraFungus,
+        NPCID.FungiBulb,
+        NPCID.MushiLadybug,
+        NPCID.SporeBat,
+        NPCID.SporeSkeleton,
+        NPCID.ZombieMushroom,
+        NPCID.ZombieMushroomHat,
+        NPCID.FungoFish,
+        NPCID.GiantFungiBulb,
+        NPCID.FungiSpore
     ];
 
     void AddModNPCs()

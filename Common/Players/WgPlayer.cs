@@ -49,6 +49,9 @@ public partial class WgPlayer : ModPlayer
     /// <summary> Whether the player has jumped this tick. </summary>
     public bool JustJumped { get; private set; }
 
+    /// <summary> Whether the player can still move. Read-only. </summary>
+    public bool IsMobile => _finalMovementFactor > 0.01f;
+
     public readonly int[] BuffDuration = new int[Player.MaxBuffs];
     internal int _ignoreWgBuffTimer = 2;
 
@@ -60,6 +63,9 @@ public partial class WgPlayer : ModPlayer
     internal float _buffTotalGain;
     internal int _iceBreakTimer;
     internal bool _displayWeight;
+
+    internal float _softSquishLeft;
+    internal float _softSquishRight;
 
     Vector2 _prevVel;
     float _digestTimer;
@@ -96,6 +102,11 @@ public partial class WgPlayer : ModPlayer
         Weight start = Weight;
         if (mass > 0f)
             mass = WeightGainRate.ApplyTo(mass);
+        else if (mass < 0f)
+        {
+            if (Player.Curses().RockBottom)
+                return 0f;
+        }
         SetWeight(Weight + mass, effects);
         return Weight.Mass - start.Mass;
     }
@@ -109,6 +120,7 @@ public partial class WgPlayer : ModPlayer
         {
             SoundEngine.PlaySound(WgSounds.Belly, Player.Center);
             Jiggle(3.6f);
+            _requestPhysicsSetup = true;
         }
     }
 
@@ -163,7 +175,7 @@ public partial class WgPlayer : ModPlayer
     {
         EnsureBuff<FatBuff>();
         EnsureBuff<StomachBuff>();
-        if (Weight.GetStage() >= Tired.StartStage)
+        if (!WgServerConfig.Instance.DisableFatBuffs && Weight.GetStage() >= Tired.StartStage)
             Player.AddBuff(ModContent.BuffType<Tired>(), 2);
         if (Stomach > 0f && (Player.HasBuff(BuffID.NeutralHunger) || Player.HasBuff(BuffID.Hunger) || Player.HasBuff(BuffID.Starving)))
         {
@@ -234,6 +246,7 @@ public partial class WgPlayer : ModPlayer
 
         int stage = Weight.GetStage();
         ResizeHitbox(stage);
+        SoftHitbox(stage);
 
         // Weight loss
         if (!Player.mount.Active)
@@ -300,6 +313,36 @@ public partial class WgPlayer : ModPlayer
         }
     }
 
+    void SoftHitbox(int stage)
+    {
+        if (WgServerConfig.Instance.DisableFatHitbox || !WeightValues.EnableSoftHitbox(stage) || Player.mount.Active)
+        {
+            _softSquishLeft = 0f;
+            _softSquishRight = 0f;
+            return;
+        }
+
+        const float pushForce = 0.5f;
+        const float width = 16f;
+
+        float Push(int dir)
+        {
+            Vector2 origin = Player.Center + new Vector2(dir * (Player.width * 0.5f - 1f), 0f);
+            if (PhysicsUtility.RayIntersectSolid(origin, dir * Vector2.UnitX, width, out Vector2 point, out _))
+            {
+                float distance = MathF.Abs(point.X - origin.X);
+                float factor = 1f - distance / width;
+                float force = factor * factor * pushForce;
+                Player.velocity.X -= dir * force;
+                return factor;
+            }
+            return 0f;
+        }
+
+        _softSquishLeft = Push(-Player.direction);
+        _softSquishRight = Push(Player.direction);
+    }
+
     public override void PreUpdate()
     {
         PreUpdateVisuals();
@@ -354,6 +397,9 @@ public partial class WgPlayer : ModPlayer
 
         if (stage >= WeightStage.Fat)
             TownNPCRespawnSystem.unlockMilkmaid = true;
+
+        if (_finalMovementFactor <= 0)
+            Help.Condition.Complete();
     }
 
     public override void UpdateDead()
@@ -404,7 +450,8 @@ public partial class WgPlayer : ModPlayer
 
     public override void Kill(double damage, int hitDirection, bool pvp, PlayerDeathReason damageSource)
     {
-        SetWeight(new Weight(Weight.Mass * WeightValues.GetDeathPenalty(Player.difficulty)));
+        if (!Player.Curses().ActiveCurses[(int)CurseIDs.RockBottom])
+            SetWeight(new Weight(Weight.Mass * WeightValues.GetDeathPenalty(Player.difficulty)));
     }
 
     public override void ModifyHurt(ref Player.HurtModifiers modifiers)

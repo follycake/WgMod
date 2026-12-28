@@ -19,7 +19,8 @@ public enum ProjectRole
     Artist,
     VFX,
     SFX,
-    Idea
+    Idea,
+    Dialog
 }
 
 /// <summary> A contributor's Discord handle </summary>
@@ -49,14 +50,18 @@ public enum Contributor
     robinn9283,
     magicalmoondust_,
     alphas0,
+    evanescentsummer,
+    tamara2401,
     drarky,
     rosiamn,
 
     [Category("Other")]
     purple_circle,
     bombuspyrobombus,
-    /// <summary> This sprite isn't finished and needs to be replaced at some point. </summary>
-    PLACEHOLDER,
+    /// <summary> The person who made it didn't want to be credited. </summary>
+    ANONYMOUS,
+    /// <summary> This asset isn't finished and needs to be replaced at some point. </summary>
+    PLACEHOLDER
 }
 
 [AttributeUsage(AttributeTargets.Class, AllowMultiple = true)]
@@ -84,7 +89,7 @@ public static class Credits
 
     public static string GetTag(Contributor contributor)
     {
-        if (contributor == Contributor.PLACEHOLDER)
+        if (contributor == Contributor.ANONYMOUS || contributor == Contributor.PLACEHOLDER)
             return contributor.ToString();
         return "@" + contributor;
     }
@@ -114,7 +119,7 @@ public static class Credits
         }
 
         StringBuilder builder = new();
-        foreach (var list in roles.Values)
+        foreach (List<string> list in roles.Values)
         {
             if (list.Count <= 1)
                 continue;

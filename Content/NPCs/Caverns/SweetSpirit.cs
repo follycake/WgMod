@@ -9,6 +9,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Utilities;
 using WgMod.Common.Players;
+using WgMod.Content.Dusts;
 
 namespace WgMod.Content.NPCs.Caverns;
 
@@ -37,6 +38,12 @@ public class SweetSpirit : ModNPC
     public override void SetStaticDefaults()
     {
         Main.npcFrameCount[Type] = FrameCount;
+
+        NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
+        {
+            Position = new Vector2(0, 12)
+        };
+        NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
     }
 
     public override void SetDefaults()
@@ -47,7 +54,7 @@ public class SweetSpirit : ModNPC
         NPC.defense = 8;
         NPC.lifeMax = 50;
         NPC.HitSound = SoundID.NPCHit1;
-        NPC.DeathSound = SoundID.NPCDeath1;
+        NPC.DeathSound = SoundID.NPCDeath6;
         NPC.value = 60f;
         NPC.aiStyle = NPCAIStyleID.HoveringFighter;
         NPC.noTileCollide = true;
@@ -67,7 +74,20 @@ public class SweetSpirit : ModNPC
     {
         if (Main.hardMode)
             return 0f;
-        return SpawnCondition.Cavern.Chance * 0.02f;
+        float chance = SpawnCondition.Cavern.Chance * 0.02f;
+        if (spawnInfo.Player.Curses().ActiveCurses[(int)CurseIDs.MoreFatteningEnemies])
+            chance *= 2f;
+        return chance;
+    }
+
+    public override void HitEffect(NPC.HitInfo hit)
+    {
+        if (Main.netMode != NetmodeID.Server || NPC.life <= 0)
+            for (int i = 0; i < 15; i++)
+            {
+                Dust chunks = Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, ModContent.DustType<SweetSpiritplasm>(), NPC.velocity.X, NPC.velocity.Y, default, default, 1);
+                chunks.noGravity = true;
+            }
     }
 
     public override void DrawBehind(int index)

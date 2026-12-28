@@ -13,9 +13,22 @@ namespace WgMod;
 
 public static class Utility
 {
-    public static WgPlayer Wg(this Player player)
+    /// <summary> Gets WgPlayer. </summary>
+    public static WgPlayer Wg(this Player player) => player.GetModPlayer<WgPlayer>();
+
+    /// <summary> Gets StatPlayer. </summary>
+    public static StatPlayer ExtraStats(this Player player) => player.GetModPlayer<StatPlayer>();
+
+    /// <summary> Gets CursePlayer. </summary>
+    public static CursePlayer Curses(this Player player) => player.GetModPlayer<CursePlayer>();
+
+    public static bool ReplaceDefense(this List<TooltipLine> tooltips, string defense)
     {
-        return player.GetModPlayer<WgPlayer>();
+        TooltipLine line = tooltips.Find(t => t.Name == "Defense");
+        if (line == null)
+            return false;
+        line.Text = defense + Lang.tip[25].Value;
+        return true;
     }
 
     public static bool FormatLines(this List<TooltipLine> tooltips, params object[] args)
@@ -66,10 +79,10 @@ public static class Utility
         return $"{value}[c/B000B0:/{max}]";
     }
 
-    public static string Percent(this float value)
+    public static string Percent(this float value, bool goesRed = true)
     {
         int rounded = (int)MathF.Round(value * 100f);
-        if (rounded == 0)
+        if (rounded == 0 && goesRed)
             return rounded.ToString().Red();
         return rounded.ToString();
     }
@@ -176,7 +189,7 @@ public static class Utility
                         num88 -= 210;
                     }
                     if (num87 > 0)
-                        player.Hurt(PlayerDeathReason.ByOther(2), num87, 0, pvp: false, quiet: false, 4);
+                        player.Hurt(PlayerDeathReason.ByOther(2), num87, 0, false, false, 4);
                     if (num88 > 0)
                         player.AddBuff(BuffID.OnFire, num88);
                 }
@@ -194,4 +207,20 @@ public static class Utility
         device.Textures[0] = Shaders.White.Value;
         device.DrawUserPrimitives(PrimitiveType.LineList, _lineVertexData, 0, 1);
     }
+
+    // https://github.com/godotengine/godot/blob/master/core/math/math_funcs.h
+    public static float AngleDifference(float from, float to)
+    {
+        float difference = (to - from) % MathF.Tau;
+        return 2f * difference % MathF.Tau - difference;
+    }
+
+    public static void RegisterKill<T>() where T : ModNPC
+    {
+        T instance = ModContent.GetInstance<T>();
+        instance.NPC.netID = instance.Type;
+        Main.BestiaryTracker.Kills.RegisterKill(instance.NPC);
+    }
+
+    public static bool Grounded(this Player player) => player.grappling[0] == -1 && !player.tongued && !player.shimmering && player.velocity.Y == 0f;
 }

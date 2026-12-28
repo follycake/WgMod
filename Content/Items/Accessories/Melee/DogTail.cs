@@ -13,16 +13,14 @@ namespace WgMod.Content.Items.Accessories.Melee;
 [Credit(ProjectRole.Programmer, Contributor.maimaichubs)]
 public class DogTail : GlobalItem
 {
-
     WgStat _damageModifier = new(1f, 1.7f);
 
     public override bool InstancePerEntity => true;
 
+    public override bool AppliesToEntity(Item entity, bool lateInstantiation) => entity.type == ItemID.DogTail;
+
     public override void SetDefaults(Item item)
     {
-        if (item.type != ItemID.DogTail)
-            return;
-
         item.defense = 7;
         item.vanity = false;
         item.rare = ItemRarityID.Cyan;
@@ -30,11 +28,11 @@ public class DogTail : GlobalItem
 
     public override void UpdateAccessory(Item item, Player player, bool hideVisual)
     {
-        if (item.type != ItemID.DogTail || !player.TryGetModPlayer(out DogTailPlayer dt) || !player.TryGetModPlayer(out WgPlayer wg))
+        if (!player.TryGetModPlayer(out DogTailPlayer dt) || !player.TryGetModPlayer(out WgPlayer wg))
             return;
-        float immobility = wg.Weight.ClampedImmobility;
 
-        dt.active = true;
+        float immobility = wg.Weight.ClampedImmobility;
+        dt.Active = true;
 
         _damageModifier.Lerp(immobility);
         dt._damageModifier = _damageModifier;
@@ -50,9 +48,6 @@ public class DogTail : GlobalItem
 
     public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
     {
-        if (item.type != ItemID.DogTail)
-            return;
-
         tooltips.LineBeforeTooltip(out TooltipLine line);
         tooltips.Insert(tooltips.IndexOf(line) + 1, new TooltipLine(Mod, "NewTooltip", Language.GetTextValue("Mods.WgMod.Items.DogTail.Tooltip")));
     }
@@ -60,25 +55,24 @@ public class DogTail : GlobalItem
 
 public class DogTailPlayer : ModPlayer
 {
-    public bool active;
+    public bool Active;
     internal int _cooldown = 180;
     internal int _damage;
     internal float _damageModifier;
 
     public override void ResetEffects()
     {
-        active = false;
+        Active = false;
     }
 }
 
 public class DogTailItem : GlobalItem
 {
-    public override bool InstancePerEntity => true;
-    readonly HashSet<DamageClass> _meleeWeapons = [DamageClass.Melee, DamageClass.MeleeNoSpeed];
+    static readonly HashSet<DamageClass> _meleeWeapons = [DamageClass.Melee, DamageClass.MeleeNoSpeed];
 
     public override void UseAnimation(Item item, Player player)
     {
-        if (!player.TryGetModPlayer(out DogTailPlayer dt) || !dt.active || dt._cooldown < 180 || item.damage < 1 || player.whoAmI != Main.myPlayer || !_meleeWeapons.Contains(item.DamageType))
+        if (!player.TryGetModPlayer(out DogTailPlayer dt) || !dt.Active || dt._cooldown < 180 || item.damage < 1 || player.whoAmI != Main.myPlayer || !_meleeWeapons.Contains(item.DamageType))
             return;
 
         if (Main.hardMode)
@@ -93,25 +87,16 @@ public class DogTailItem : GlobalItem
         float angle = Utils.AngleTo(player.Center, mousePosition);
         Vector2 velocity = new(MathF.Cos(angle), MathF.Sin(angle));
 
+        switch (item.useStyle)
         {
-            switch (item.useStyle)
-            {
-                case ItemUseStyleID.Swing:
-                case ItemUseStyleID.Thrust:
-                case ItemUseStyleID.Shoot:
-                case ItemUseStyleID.Guitar:
-                case ItemUseStyleID.Rapier:
-                case ItemUseStyleID.RaiseLamp:
-                    Projectile.NewProjectile(
-                        player.GetSource_FromThis(),
-                        player.Center,
-                        velocity * 6f,
-                        ModContent.ProjectileType<BouncyBall>(),
-                        (int)(dt._damage * dt._damageModifier),
-                        5
-                    );
-                    break;
-            }
+            case ItemUseStyleID.Swing:
+            case ItemUseStyleID.Thrust:
+            case ItemUseStyleID.Shoot:
+            case ItemUseStyleID.Guitar:
+            case ItemUseStyleID.Rapier:
+            case ItemUseStyleID.RaiseLamp:
+                Projectile.NewProjectile(player.GetSource_FromThis(), player.Center, velocity * 6f, ModContent.ProjectileType<BouncyBall>(), (int)(dt._damage * dt._damageModifier), 5);
+                break;
         }
     }
 }

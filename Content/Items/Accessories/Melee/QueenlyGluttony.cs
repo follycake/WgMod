@@ -4,7 +4,6 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using WgMod.Common.GlobalItems;
 using WgMod.Common.Players;
 
 namespace WgMod.Content.Items.Accessories.Melee;
@@ -28,35 +27,23 @@ public class QueenlyGluttony : ModItem
         Item.value = Item.buyPrice(gold: 4);
     }
 
-    public static readonly DamageClass[] Melee = [
-        DamageClass.Melee,
-        DamageClass.MeleeNoSpeed,
-    ];
-
     public override void UpdateAccessory(Player player, bool hideVisual)
     {
-        if (!player.TryGetModPlayer(out WgPlayer wg) || !player.TryGetModPlayer(out QueenlyGluttonyPlayer qg) || !player.TryGetModPlayer(out SolDrivePlayer sd))
+        if (!player.TryGetModPlayer(out WgPlayer wg) || !player.TryGetModPlayer(out QueenlyGluttonyPlayer qg))
             return;
-
         float immobility = wg.Weight.ClampedImmobility;
 
-        if (!ItemDisabling.GauntletLine)
-        {
-            _damage.Lerp(immobility);
-            _attackSpeed.Lerp(immobility);
-            _critChance.Lerp(immobility);
-            _armorPenetration.Lerp(immobility);
+        _damage.Lerp(immobility);
+        _attackSpeed.Lerp(immobility);
+        _critChance.Lerp(immobility);
+        _armorPenetration.Lerp(immobility);
 
-            foreach (var item in Melee)
-            {
-                player.GetDamage(item) += _damage;
-                player.GetAttackSpeed(item) -= _attackSpeed;
-                player.GetCritChance(item) += _critChance;
-                player.GetArmorPenetration(item) += _armorPenetration;
-            }
+        player.GetDamage(DamageClass.Melee) += _damage;
+        player.GetAttackSpeed(DamageClass.Melee) -= _attackSpeed;
+        player.GetCritChance(DamageClass.Melee) += _critChance;
+        player.GetArmorPenetration(DamageClass.Melee) += _armorPenetration;
 
-            qg.active = true;
-        }
+        qg.Active = true;
     }
 
     public override void ModifyResearchSorting(ref ContentSamples.CreativeHelper.ItemGroup itemGroup)
@@ -72,53 +59,48 @@ public class QueenlyGluttony : ModItem
 
 public class QueenlyGluttonyPlayer : ModPlayer
 {
-    public bool active;
+    public bool Active;
 
-    public int _dust = DustID.PinkSlime;
+    readonly int _dust = DustID.PinkSlime;
 
     public override void ResetEffects()
     {
-        active = false;
+        Active = false;
     }
 
-    public static readonly DamageClass[] Melee = [
+    public static readonly DamageClass[] Melee =
+    [
         DamageClass.Melee,
-        DamageClass.MeleeNoSpeed,
+        DamageClass.MeleeNoSpeed
     ];
 
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
     {
-        if (!active || !Melee.Contains(hit.DamageType))
+        if (!Active || !Melee.Contains(hit.DamageType))
             return;
 
         if (Main.rand.NextBool(50))
-            target.AddBuff(BuffID.Shimmer, 2 * 60);
+            target.AddBuff(BuffID.Shimmer, Main.rand.Next(1, 4) * 2 * 60);
         else
-            target.AddBuff(BuffID.GelBalloonBuff, 2 * 60);
+            target.AddBuff(BuffID.GelBalloonBuff, Main.rand.Next(1, 4) * 2 * 60);
     }
 
     public override void MeleeEffects(Item item, Rectangle hitbox)
     {
-        if (!active || !Melee.Contains(item.DamageType))
+        if (!Active || !Melee.Contains(item.DamageType) || !Main.rand.NextBool(3))
             return;
 
-        if (Main.rand.NextBool(3))
-        {
-            int dust = Dust.NewDust(hitbox.TopLeft(), hitbox.Width, hitbox.Height, _dust, 0f, 0f, 100, default, 1f);
-            Main.dust[dust].noGravity = true;
-        }
+        Dust dust = Dust.NewDustDirect(hitbox.TopLeft(), hitbox.Width, hitbox.Height, _dust, 0f, 0f, 100, default, 1f);
+        dust.noGravity = true;
     }
 
     public override void EmitEnchantmentVisualsAt(Projectile projectile, Vector2 boxPosition, int boxWidth, int boxHeight)
     {
-        if (!active || !Melee.Contains(projectile.DamageType))
+        if (!Active || !Melee.Contains(projectile.DamageType) || !Main.rand.NextBool(3))
             return;
 
-        if (Main.rand.NextBool(3))
-        {
-            int dust = Dust.NewDust(boxPosition, boxWidth, boxHeight, _dust, 0f, 0f, 100, default, 1f);
-            Main.dust[dust].noGravity = true;
-        }
+        Dust dust = Dust.NewDustDirect(boxPosition, boxWidth, boxHeight, _dust, 0f, 0f, 100, default, 1f);
+        dust.noGravity = true;
     }
 }
 

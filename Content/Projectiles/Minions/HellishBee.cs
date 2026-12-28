@@ -22,29 +22,33 @@ public class HellsBeesBuff : ModBuff
 
 [Credit(ProjectRole.Programmer, Contributor.maimaichubs)]
 [Credit(ProjectRole.Artist, Contributor.sinnerdrip)]
-public class HellishBee : ModProjectile
+public class HellishBee : ModMinion<HellsBeesBuff>
 {
-    public const int StageCount = 4;
-    public const int MaxStage = StageCount - 1;
+    const int StageCount = 4;
+    const int MaxStage = StageCount - 1;
 
-    public int _weightProgress;
-    public int _weightStage;
-    public int _flyFrame;
+    protected override bool _checkLineOfSight => false;
 
-    public float _speedModifier;
-    public float _damageModifier;
+    int _weightProgress;
+    int _weightStage;
+    int _flyFrame;
+
+    float _speedModifier;
+    float _damageModifier;
 
     public override void SetStaticDefaults()
     {
         Main.projFrames[Type] = 8;
-        Main.projPet[Type] = true;
 
+        Main.projPet[Type] = true;
         ProjectileID.Sets.MinionTargettingFeature[Type] = true;
         ProjectileID.Sets.CultistIsResistantTo[Type] = true;
     }
 
     public override void SetDefaults()
     {
+        SetSummonDefaults();
+
         Projectile.width = 34;
         Projectile.height = 40;
         Projectile.tileCollide = false;
@@ -53,7 +57,6 @@ public class HellishBee : ModProjectile
         Projectile.minion = true;
         Projectile.DamageType = DamageClass.Summon;
         Projectile.minionSlots = 0f;
-        Projectile.penetrate = -1;
     }
 
     public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
@@ -99,31 +102,17 @@ public class HellishBee : ModProjectile
         int dustRate = 5;
 
         if (Main.rand.NextBool(dustRate) && _weightStage == MaxStage)
-        {
             Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.t_Honey, 0f, 0.5f, 100, new Color(151, 93, 15), 0.7f);
-        }
 
         Player owner = Main.player[Projectile.owner];
 
-        if (!CheckActive(owner))
+        if (!CheckActive())
             return;
 
         GeneralBehavior(owner, out Vector2 vectorToIdlePosition, out float distanceToIdlePosition);
-        SearchForTargets(owner, out bool foundTarget, out float distanceFromTarget, out Vector2 targetCenter);
+        bool foundTarget = FindTarget(out Entity _, out float distanceFromTarget, out Vector2 targetCenter);
         Movement(foundTarget, distanceFromTarget, targetCenter, distanceToIdlePosition, vectorToIdlePosition);
         Visuals();
-    }
-
-    bool CheckActive(Player owner)
-    {
-        if (owner.dead || !owner.active)
-        {
-            owner.ClearBuff(ModContent.BuffType<HellsBeesBuff>());
-            return false;
-        }
-        if (owner.HasBuff(ModContent.BuffType<HellsBeesBuff>()))
-            Projectile.timeLeft = 2;
-        return true;
     }
 
     void GeneralBehavior(Player owner, out Vector2 vectorToIdlePosition, out float distanceToIdlePosition)
@@ -145,15 +134,9 @@ public class HellishBee : ModProjectile
         }
 
         float overlapVelocity = 0.04f;
-        foreach (var other in Main.ActiveProjectiles)
+        foreach (Projectile other in Main.ActiveProjectiles)
         {
-            if (
-                other.whoAmI != Projectile.whoAmI
-                && other.owner == Projectile.owner
-                && Math.Abs(Projectile.position.X - other.position.X)
-                    + Math.Abs(Projectile.position.Y - other.position.Y)
-                    < Projectile.width
-            )
+            if (other.whoAmI != Projectile.whoAmI && other.owner == Projectile.owner && Math.Abs(Projectile.position.X - other.position.X) + Math.Abs(Projectile.position.Y - other.position.Y) < Projectile.width)
             {
                 if (Projectile.position.X < other.position.X)
                     Projectile.velocity.X -= overlapVelocity;
@@ -166,57 +149,6 @@ public class HellishBee : ModProjectile
                     Projectile.velocity.Y += overlapVelocity;
             }
         }
-    }
-
-    void SearchForTargets(Player owner, out bool foundTarget, out float distanceFromTarget, out Vector2 targetCenter)
-    {
-        distanceFromTarget = 700f;
-        targetCenter = Projectile.position;
-        foundTarget = false;
-
-        if (owner.HasMinionAttackTargetNPC)
-        {
-            NPC npc = Main.npc[owner.MinionAttackTargetNPC];
-            float between = Vector2.Distance(npc.Center, Projectile.Center);
-
-            if (between < 2000f)
-            {
-                distanceFromTarget = between;
-                targetCenter = npc.Center;
-                foundTarget = true;
-            }
-        }
-
-        if (!foundTarget)
-        {
-            foreach (var npc in Main.ActiveNPCs)
-            {
-                if (npc.CanBeChasedBy())
-                {
-                    float between = Vector2.Distance(npc.Center, Projectile.Center);
-                    bool closest = Vector2.Distance(Projectile.Center, targetCenter) > between;
-                    bool inRange = between < distanceFromTarget;
-                    bool lineOfSight = Collision.CanHitLine(
-                        Projectile.position,
-                        Projectile.width,
-                        Projectile.height,
-                        npc.position,
-                        npc.width,
-                        npc.height
-                    );
-                    bool closeThroughWall = between < 100f;
-
-                    if (((closest && inRange) || !foundTarget) && (lineOfSight || closeThroughWall))
-                    {
-                        distanceFromTarget = between;
-                        targetCenter = npc.Center;
-                        foundTarget = true;
-                    }
-                }
-            }
-        }
-
-        Projectile.friendly = foundTarget;
     }
 
     void Movement(bool foundTarget, float distanceFromTarget, Vector2 targetCenter, float distanceToIdlePosition, Vector2 vectorToIdlePosition)

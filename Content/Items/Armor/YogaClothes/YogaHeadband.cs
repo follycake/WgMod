@@ -8,7 +8,6 @@ using WgMod.Common.Players;
 namespace WgMod.Content.Items.Armor.YogaClothes;
 
 [AutoloadEquip(EquipType.Head)]
-
 [Credit(ProjectRole.Programmer, Contributor.alphas0)]
 [Credit(ProjectRole.Artist, Contributor.alphas0)]
 public class YogaHeadband : ModItem
@@ -29,7 +28,7 @@ public class YogaHeadband : ModItem
         Item.width = 26;
         Item.height = 16;
         Item.value = Item.sellPrice(silver: 10);
-        Item.rare = ItemRarityID.Orange;
+        Item.rare = ItemRarityID.Blue;
         Item.defense = 0;
     }
 
