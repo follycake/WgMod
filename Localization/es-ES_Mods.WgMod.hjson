@@ -1172,6 +1172,10 @@ Items: {
 	FairyPrincess: {
 		// DisplayName: Fairy Princess
 		// Tooltip: Just hold her up and she'll aim for you!
+		// Banter1: Take that!
+		// Banter2: Back off!
+		// Banter3: Shoo!
+		// Banter4: Get away!
 	}
 
 	SlamFire: {
@@ -1273,6 +1277,11 @@ Items: {
 				''' */
 		}
 	}
+}
+
+RecipeGroups: {
+	// Fairies: Fairy
+	// EvilPowder: Evil Powder
 }
 
 Buffs: {

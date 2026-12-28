@@ -1,28 +1,34 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
+using Terraria.Utilities;
+using WgMod.Common.Players;
+using WgMod.Common.Systems;
 using WgMod.Content.Projectiles.Magic;
 
 namespace WgMod.Content.Items.Weapons.Magic;
 
 public class FairyPrincess : ModItem
 {
+    WgStat _damage = new(1f, 1.25f);
+
     const float Range = 2000f;
 
-    const int FrameCount = 4;
     const int CooldownMax = 60;
 
     int _cooldown = CooldownMax;
 
     public override void SetDefaults()
     {
-        Item.width = 16;
+        Item.width = 14;
         Item.height = 16;
-        Item.rare = ItemRarityID.LightRed;
+        Item.rare = ItemRarityID.Blue;
 
-        Item.useTime = 12;
-        Item.useAnimation = 12;
+        Item.useTime = 10;
+        Item.useAnimation = 10;
         Item.useStyle = ItemUseStyleID.HoldUp;
         Item.autoReuse = true;
 
@@ -46,9 +52,22 @@ public class FairyPrincess : ModItem
 
     public override void UpdateInventory(Player player)
     {
+        if (!player.TryGetModPlayer(out WgPlayer wg))
+            return;
+        float immobility = wg.Weight.ClampedImmobility;
+
+        _damage.Lerp(immobility);
+
         if (_cooldown < CooldownMax)
             _cooldown++;
     }
+
+    public override void ModifyWeaponDamage(Player player, ref StatModifier damage)
+    {
+        damage *= _damage;
+    }
+
+    public WeightedRandom<string> WittyDialogue = new();
 
     public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
     {
@@ -62,11 +81,25 @@ public class FairyPrincess : ModItem
 
         _cooldown = 0;
 
+        SoundEngine.PlaySound(SoundID.Item43, player.Center);
+
         float length = velocity.Length();
         float travelTime = player.Center.Distance(closestNPC.Center) / Item.shootSpeed;
         float targetAngle = position.AngleTo(closestNPC.Center + (closestNPC.velocity * travelTime));
 
         velocity = velocity.ToRotation().AngleTowards(targetAngle, MathHelper.ToRadians(360)).ToRotationVector2() * length;
+
+        if (Main.rand.NextBool(5))
+        {
+            WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Banter1"), 1);
+            WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Banter2"), 1);
+            WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Banter3"), 1);
+            WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Banter4"), 1);
+
+            SoundEngine.PlaySound(SoundID.NPCHit5, player.Center);
+
+            PopupText.NewText(new AdvancedPopupRequest() { Text = WittyDialogue, Color = Color.Pink, DurationInFrames = 60, Velocity = velocity }, player.Center);
+        }
     }
 
     public static NPC FindClosestNPC(Player owner, float maxDetectDistance, out NPC closestNPC)
@@ -101,5 +134,14 @@ public class FairyPrincess : ModItem
     public static bool IsValidTarget(Player owner, NPC target)
     {
         return target.CanBeChasedBy() && Collision.CanHit(owner.Center, 1, 1, target.position, target.width, target.height);
+    }
+
+    public override void AddRecipes()
+    {
+        CreateRecipe()
+            .AddRecipeGroup(RecipeGroups.Fairies)
+            .AddIngredient(ItemID.BottledHoney, 12)
+            .AddTile(TileID.FallenLog)
+            .Register();
     }
 }
