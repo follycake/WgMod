@@ -69,6 +69,7 @@ public class TossedPlate : ModProjectile
 
         for (int i = 0; i < TrailPositions.Length - 1; i++)
             TrailPositions[i] = TrailPositions[i + 1];
+
         TrailPositions[^1] = Projectile.position;
     }
 
@@ -86,6 +87,7 @@ public class TossedPlate : ModProjectile
     public override void OnKill(int timeLeft)
     {
         SoundEngine.PlaySound(SoundID.Shatter, Projectile.position);
+
         for (int i = 0; i < 15; i++)
             Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Glass);
     }
@@ -94,9 +96,12 @@ public class TossedPlate : ModProjectile
     {
         Rectangle trailA = TrailTexture.Frame(1, 4, 0, Projectile.frame);
         Rectangle trailB = TrailTexture.Frame(1, 4, 0, Projectile.frame + 2);
+
         Color color = new(1f, 1f, 1f, 0.3f);
+
         Main.EntitySpriteDraw(TrailTexture.Value, TrailPositions[^3] - Main.screenPosition, trailA, color, 0f, Vector2.Zero, 1f, SpriteEffects.None);
         Main.EntitySpriteDraw(TrailTexture.Value, TrailPositions[^6] - Main.screenPosition, trailB, color, 0f, Vector2.Zero, 1f, SpriteEffects.None);
+
         return true;
     }
 }
