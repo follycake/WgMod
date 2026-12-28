@@ -1160,9 +1160,9 @@ Items: {
 		Tooltip: ""
 	}
 
-	PrincessFairy: {
-		DisplayName: Princess Fairy
-		Tooltip: ""
+	FairyPrincess: {
+		DisplayName: Fairy Princess
+		Tooltip: Just hold her up and she'll aim for you!
 	}
 
 	SlamFire: {

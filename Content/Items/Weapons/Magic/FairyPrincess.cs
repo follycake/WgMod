@@ -6,7 +6,7 @@ using WgMod.Content.Projectiles.Magic;
 
 namespace WgMod.Content.Items.Weapons.Magic;
 
-public class PrincessFairy : ModItem
+public class FairyPrincess : ModItem
 {
     const float Range = 2000f;
 
