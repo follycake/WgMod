@@ -26,8 +26,8 @@ public class Platter : ModProjectile
         Projectile.hostile = true;
         Projectile.tileCollide = false;
 
-        Projectile.height = 24;
-        Projectile.width = 24;
+        Projectile.height = 72;
+        Projectile.width = 72;
     }
 
     public override void OnSpawn(IEntitySource source)

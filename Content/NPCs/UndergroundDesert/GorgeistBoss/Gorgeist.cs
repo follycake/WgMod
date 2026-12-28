@@ -236,11 +236,14 @@ public class Gorgeist : ModNPC
     {
         if (ticks == 0)
             ticks = GetStateDuration(state);
+
         if (Enraged())
             ticks /= 2;
+
         CurrentState = state;
         StateTimer = 0;
         StateDuration = ticks;
+
         SetFlag(Flags.DidAttack, false);
     }
 
@@ -372,6 +375,7 @@ public class Gorgeist : ModNPC
                 SwitchState(CurrentState);
                 break;
         }
+
         if (!HasFlag(Flags.SecondPhase) && NPC.life < NPC.lifeMax / 2)
         {
             SetFlag(Flags.SecondPhase);
@@ -517,7 +521,7 @@ public class Gorgeist : ModNPC
                     int value = 0;
                     if (Main.expertMode)
                         value = 1;
-                    switch (Main.rand.Next(value, value + 1))
+                    switch (Main.rand.Next(value, value + 2))
                     {
                         case 0:
                             ThrowPlate(); // Single

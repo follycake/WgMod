@@ -38,8 +38,8 @@ public class TossedPlate : ModProjectile
 
         Projectile.ai[0] = 1;
 
-        Projectile.height = 24;
-        Projectile.width = 24;
+        Projectile.height = 20;
+        Projectile.width = 72;
     }
 
     public override void AI()
@@ -95,8 +95,8 @@ public class TossedPlate : ModProjectile
         Rectangle trailA = TrailTexture.Frame(1, 4, 0, Projectile.frame);
         Rectangle trailB = TrailTexture.Frame(1, 4, 0, Projectile.frame + 2);
         Color color = new(1f, 1f, 1f, 0.3f);
-        Main.EntitySpriteDraw(TrailTexture.Value, TrailPositions[TrailPositions.Length / 2] - Main.screenPosition, trailA, color, 0f, Vector2.Zero, 1f, SpriteEffects.None);
-        Main.EntitySpriteDraw(TrailTexture.Value, TrailPositions[TrailPositions.Length / 4] - Main.screenPosition, trailB, color, 0f, Vector2.Zero, 1f, SpriteEffects.None);
+        Main.EntitySpriteDraw(TrailTexture.Value, TrailPositions[^3] - Main.screenPosition, trailA, color, 0f, Vector2.Zero, 1f, SpriteEffects.None);
+        Main.EntitySpriteDraw(TrailTexture.Value, TrailPositions[^6] - Main.screenPosition, trailB, color, 0f, Vector2.Zero, 1f, SpriteEffects.None);
         return true;
     }
 }

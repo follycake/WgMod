@@ -2178,8 +2178,8 @@ Achievements: {
 		Description: Mods.WgMod.Achievements.Help.Description
 	}
 
-	GorgeistBeaten: {
-		FriendlyName: Gorgeist Beaten
+	Exercism: {
+		FriendlyName: Exercism
 		Description: Defeat Gorgeist, a malevolent spirit who seeks to fatten up all who oppose her.
 	}
 }

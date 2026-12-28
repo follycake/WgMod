@@ -3,7 +3,7 @@ using WgMod.Content.NPCs.UndergroundDesert.GorgeistBoss;
 
 namespace WgMod.Content.Achievements;
 
-public class GorgeistBeaten : ModAchievement
+public class Exercism : ModAchievement
 {
     public override void SetStaticDefaults()
     {
