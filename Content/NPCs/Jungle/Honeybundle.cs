@@ -13,8 +13,6 @@ public class Honeybundle : ModNPC
     {
         NPCID.Sets.CantTakeLunchMoney[NPC.type] = true;
         NPCID.Sets.ImmuneToRegularBuffs[NPC.type] = true;
-        NPCID.Sets.NeedsExpertScaling[NPC.type] = true;
-        NPCID.Sets.NeverDropsResourcePickups[NPC.type] = true;
 
         var drawModifier = new NPCID.Sets.NPCBestiaryDrawModifiers
         {
