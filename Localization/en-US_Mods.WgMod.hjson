@@ -1657,7 +1657,7 @@ Projectiles: {
 }
 
 NPCs: {
-	GroundedHarpyNPC: {
+	GroundedHarpy: {
 		DisplayName: Grounded Harpy
 
 		TownNPCMood: {
@@ -1681,30 +1681,9 @@ NPCs: {
 		Census.SpawnCondition: Use {$Items.PowderedSugar.DisplayName} [i:WgMod/PowderedSugar] on a harpy
 	}
 
-	GroundedHarpy: {
-		DisplayName: Grounded Harpy
-
-		TownNPCMood: {
-			Content: I am content.
-			NoHome: I hate not having a home.
-			FarFromHome: I am too far from home.
-			LoveSpace: I love having so much space.
-			DislikeCrowded: I dislike how crowded I am.
-			HateCrowded: I hate how crowded I am.
-			LikeBiome: I like {BiomeName}.
-			DislikeBiome: I dislike {BiomeName}.
-			HateBiome: I hate {BiomeName}.
-			LoveNPC: I love {NPCName}.
-			LikeNPC: I like {NPCName}.
-			HateNPC: I hate {NPCName}.
-			LikeNPC_Princess: I like {NPCName}.
-			Princess_LovesNPC: I like {NPCName}.
-		}
-	}
-
 	HomingFood.DisplayName: Cursed Food
 
-	MilkmaidNPC: {
+	Milkmaid: {
 		DisplayName: Milkmaid
 
 		TownNPCMood: {
@@ -1729,32 +1708,9 @@ NPCs: {
 		Census.SpawnCondition: Reach a weight of at least Fat
 	}
 
-	Milkmaid: {
-		DisplayName: Milkmaid
-
-		TownNPCMood: {
-			Content: I am content.
-			NoHome: I hate not having a home.
-			FarFromHome: I am too far from home.
-			LoveSpace: I love having so much space.
-			DislikeCrowded: I dislike how crowded I am.
-			HateCrowded: I hate how crowded I am.
-			LoveBiome: I love {BiomeName}.
-			LikeBiome: I like {BiomeName}.
-			DislikeBiome: I dislike {BiomeName}.
-			HateBiome: I hate {BiomeName}.
-			LoveNPC: I love {NPCName}.
-			LikeNPC: I like {NPCName}.
-			DislikeNPC: I dislike {NPCName}.
-			HateNPC: I hate {NPCName}.
-			LikeNPC_Princess: I like {NPCName}.
-			Princess_LovesNPC: I like {NPCName}.
-		}
-	}
-
 	SweetSpirit.DisplayName: Sweet Spirit
 
-	OverflowingMimicNPC: {
+	OverflowingMimic: {
 		TownNPCMood: {
 			HateNPC: Taxman take gold coins! Evil! Full of malice!
 			LikeNPC: Like bomb guy! Throw bombs! Boom!
@@ -1774,27 +1730,6 @@ NPCs: {
 
 		DisplayName: Overflowing Mimic
 		Census.SpawnCondition: Use {$Items.PowderedSugar.DisplayName} [i:WgMod/PowderedSugar] on a mimic
-	}
-
-	OverflowingMimic: {
-		DisplayName: Overflowing Mimic
-
-		TownNPCMood: {
-			Content: I am content.
-			NoHome: I hate not having a home.
-			FarFromHome: I am too far from home.
-			LoveSpace: I love having so much space.
-			DislikeCrowded: I dislike how crowded I am.
-			HateCrowded: I hate how crowded I am.
-			LoveBiome: I love {BiomeName}.
-			LikeBiome: I like {BiomeName}.
-			DislikeBiome: I dislike {BiomeName}.
-			LikeNPC: I like {NPCName}.
-			DislikeNPC: I dislike {NPCName}.
-			HateNPC: I hate {NPCName}.
-			LikeNPC_Princess: I like {NPCName}.
-			Princess_LovesNPC: I like {NPCName}.
-		}
 	}
 
 	SugarSpecter.DisplayName: Sugar Specter
