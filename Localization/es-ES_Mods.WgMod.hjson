@@ -1676,17 +1676,18 @@ NPCs: {
 			LoveSpace: ¡Menos humanos para molestarme! Caw!
 			DislikeCrowded: ¡Por favor haz que estos humanos paren de arrullar!
 			HateCrowded: Scree! ¡Burbuja personal!
-			LikeBiome: Puedo ver el cielo desde aqui... ¡Algun dia volvere!
-			DislikeBiome: ¡Esta f-f-frio! ¡Necesito volar al sur por el invierno!
 			HateBiome: ¡No puedo volar en este bioma! ¡Me voy a dar la cabeza contra el techo!
 			LoveNPC: ¡{NPCName} entiende como me siento de una manera que no humano podría!
 			LikeNPC: "{¡NPCName} se ofrecio a armarme alas de engranajes!"
+			// DislikeNPC: UwU
 			HateNPC: Scraw! ¡Ese {NPCName} me pinto gorda!
 			LikeNPC_Princess: ¡{NPCName} es mi humana favorita! ¡Tan alegre y divertida!
 			Princess_LovesNPC: ¡No sabia que arpías como {NPCName} podian ser tan amables!
+			LikeBiome: Puedo ver el cielo desde aqui... ¡Algun dia volvere!
+			DislikeBiome: ¡Esta f-f-frio! ¡Necesito volar al sur por el invierno!
 		}
 
-		// Census.SpawnCondition: Conditions unknown
+		// Census.SpawnCondition: Use {$Items.PowderedSugar.DisplayName} [i:WgMod/PowderedSugar] on a harpy
 	}
 
 	HomingFood.DisplayName: Comida Maldita
@@ -1695,50 +1696,49 @@ NPCs: {
 		DisplayName: Milkmaid
 
 		TownNPCMood: {
-			Content: No me quejo.
-			NoHome: Que es una vaca sin un establo? Nada, eso es.
-			FarFromHome: ¿Alguna vez escuchaste esa frase sobre las vacas volviendo a casa? Bueno, no creo que esta vaca lo vaya a hacer esta noche...
-			LoveSpace: Grandes praderas, ¡ideal para una vaca grande como yo!
-			DislikeCrowded: Todo este amontonamiento de gente no es bueno para las cosechas, echalos.
-			HateCrowded: Ya tengo un tiempo dificil entrando en estas puertas, ¿como piensas que va a ir con toda esta gente?
-			LoveBiome: Ah, el {BiomeName}... no es ideal, pero es el mejor lugar para empezar una granja en esta isla.
-			LikeBiome: Esta fresquito en el {BiomeName}, los bovinos como yo son gordos, ¿sabes?
-			DislikeBiome: ¿Como esperas que crezcan mis cosechas al lado del {BiomeName}?
-			HateBiome: ¡Esta muy caliente en este {BiomeName}! ¡No es bueno para las cosechas o los animales!
-			LoveNPC: "{NPCName} provee un servicio verdadero, no se puede decir eso sobre mucha gente en estos dias."
-			LikeNPC: "{NPCName} y yo tenemos una buena relacion de negocios."
-			DislikeNPC: Cada vez que veo a {NPCName}, ella critica mi cabello. Me gustaria ver que ella mantenga esa peluca en el rancho.
-			HateNPC: Dile a {NPCName} que si viene por aqui devuelta, voy a esperarlo con la escopeta.
-			LikeNPC_Princess: Esa {NPCName} es una preciosa pequeña mujer.
 			Princess_LovesNPC: ¡{NPCName} es tan grande y suave!
+			LikeNPC_Princess: Esa {NPCName} es una preciosa pequeña mujer.
+			HateNPC: Dile a {NPCName} que si viene por aqui devuelta, voy a esperarlo con la escopeta.
+			LikeNPC: "{NPCName} y yo tenemos una buena relacion de negocios."
+			LoveNPC: "{NPCName} provee un servicio verdadero, no se puede decir eso sobre mucha gente en estos dias."
+			DislikeNPC: Cada vez que veo a {NPCName}, ella critica mi cabello. Me gustaria ver que ella mantenga esa peluca en el rancho.
+			HateBiome: ¡Esta muy caliente en este {BiomeName}! ¡No es bueno para las cosechas o los animales!
+			DislikeBiome: ¿Como esperas que crezcan mis cosechas al lado del {BiomeName}?
+			LikeBiome: Esta fresquito en el {BiomeName}, los bovinos como yo son gordos, ¿sabes?
+			LoveBiome: Ah, el {BiomeName}... no es ideal, pero es el mejor lugar para empezar una granja en esta isla.
+			HateCrowded: Ya tengo un tiempo dificil entrando en estas puertas, ¿como piensas que va a ir con toda esta gente?
+			DislikeCrowded: Todo este amontonamiento de gente no es bueno para las cosechas, echalos.
+			LoveSpace: Grandes praderas, ¡ideal para una vaca grande como yo!
+			FarFromHome: ¿Alguna vez escuchaste esa frase sobre las vacas volviendo a casa? Bueno, no creo que esta vaca lo vaya a hacer esta noche...
+			NoHome: Que es una vaca sin un establo? Nada, eso es.
+			Content: No me quejo.
 		}
 
-		// Census.SpawnCondition: Conditions unknown
+		// Census.SpawnCondition: Reach a weight of at least Fat
 	}
 
 	SweetSpirit.DisplayName: Espiritu Dulce
 
 	OverflowingMimic: {
-		DisplayName: Mímico Desbordado
-
 		TownNPCMood: {
-			Content: ¡Feliz!
-			NoHome: ¡Necesitar cofre comodo para vivir dentro!
-			FarFromHome: ¡Ayuda! ¡Haberme perdido!
-			LoveSpace: ¡Humano construyó cofre espacioso bueno!
-			DislikeCrowded: ¡Necesitar espacio personal!
-			HateCrowded: Muchos más alrededor... ¡no bueno!
-			LoveBiome: ¡Estamos muy comodos en cueva! ¡Yay!
-			LikeBiome: Fria comoda casa, ¡comoda y buena!
-			DislikeBiome: ¡Ser muy lindo aquí arriba! ¡No gustar para nada!
+			HateNPC: ¡Recaudador tomar monedas doradas! ¡Malvado! ¡Lleno de avaricia!
 			LikeNPC: ¡Gustar hombre bomba! ¡Tirar bombas! ¡Bum!
 			DislikeNPC: Saqueador malvado y rudo, ¡intento alcanzar y encontrar tesoro! ¡Unico que saqueador encontro fue grasa!
-			HateNPC: ¡Recaudador tomar monedas doradas! ¡Malvado! ¡Lleno de avaricia!
+			DislikeBiome: ¡Ser muy lindo aquí arriba! ¡No gustar para nada!
+			LikeBiome: Fria comoda casa, ¡comoda y buena!
+			LoveBiome: ¡Estamos muy comodos en cueva! ¡Yay!
+			HateCrowded: Muchos más alrededor... ¡no bueno!
+			DislikeCrowded: ¡Necesitar espacio personal!
+			LoveSpace: ¡Humano construyó cofre espacioso bueno!
+			FarFromHome: ¡Ayuda! ¡Haberme perdido!
+			NoHome: ¡Necesitar cofre comodo para vivir dentro!
+			Content: ¡Feliz!
 			LikeNPC_Princess: ¡Chica rosa dar botín delicioso!
 			Princess_LovesNPC: ¡Nunca vi un mímico como {NPCName} en persona antes! ¡Ella es tan linda!
 		}
 
-		// Census.SpawnCondition: Conditions unknown
+		DisplayName: Mímico Desbordado
+		// Census.SpawnCondition: Use {$Items.PowderedSugar.DisplayName} [i:WgMod/PowderedSugar] on a mimic
 	}
 
 	SugarSpecter.DisplayName: Espectro del Azúcar
