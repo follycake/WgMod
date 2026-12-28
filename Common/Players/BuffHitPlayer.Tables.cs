@@ -171,14 +171,14 @@ public partial class BuffHitPlayer
         NPCID.AncientDoom,
         NPCID.BurningSphere,
         NPCID.PresentMimic,
-        NPCID.GingerbreadMan
+        NPCID.GingerbreadMan,
         ModContent.NPCType<Gorgeist>()
     ];
 
     readonly HashSet<int> _feederProjectiles =
     [
         ProjectileID.DemonSickle,
-        ProjectileID.DemonScythe
+        ProjectileID.DemonScythe,
         ModContent.ProjectileType<TossedFood>(),
     ];
 

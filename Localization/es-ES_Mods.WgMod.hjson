@@ -768,6 +768,35 @@ Items: {
 			'''
 	}
 
+	GorgeistMask: {
+		// DisplayName: Gorgeist Mask
+		// Tooltip: ""
+	}
+
+	GorgeistBossBag: {
+		// DisplayName: Treasure Bag (Gorgeist)
+		// Tooltip: ""
+	}
+
+	GorgeistHeart: {
+		// DisplayName: Gorgeist Heart
+		/* Tooltip:
+			'''
+			Summons Lil' Gorgie
+			'Her spirit still lives in this crystal'
+			''' */
+	}
+
+	SterlingPlatter: {
+		// DisplayName: Sterling Platter
+		/* Tooltip:
+			'''
+			Shreds your enemies in silvery explosions
+			Deals {0}% increased damage when thrown in the direction of the wind
+			'So clean, you'd feel guilty if you ate off it'
+			''' */
+	}
+
 	YogaHeadband: {
 		SetBonus: Moverse y saltar quema un poco de peso
 		DisplayName: Cinta de Yoga
@@ -796,23 +825,32 @@ Items: {
 			'''
 	}
 
-	DecorativeSuperWeightGainPotion: {
-		DisplayName: Superpoción de Subir de Peso Decorativa
-		Tooltip: ""
+	GorgeistTrophy: {
+		// DisplayName: Gorgeist Trophy
+		// Tooltip: ""
 	}
 
-	DecorativeWeightGainPotion: {
-		DisplayName: Poción de Subir de Peso Decorativa
-		Tooltip: ""
+	GorgeistRelic: {
+		// DisplayName: Gorgeist Relic
+		// Tooltip: ""
 	}
 
-	DecorativeWeightLossPotion: {
-		DisplayName: Poción de Perdida de Peso Decorativa
-		Tooltip: ""
+	Tailwinds: {
+		// DisplayName: Tailwinds
+		/* Tooltip:
+			'''
+			Projectiles fired in the direction of the wind gain {0}% damage and velocity
+			Effects scale based on the wind speed
+			''' */
 	}
 
 	ThatOneThingFromTheWGTerrariaMod: {
 		DisplayName: La Cosa Esa Del Mod De WG De Terraria
+		Tooltip: "'C. Lady'"
+	}
+
+	Abundance: {
+		DisplayName: Abundancia
 		Tooltip: "'C. Lady'"
 	}
 
@@ -826,9 +864,19 @@ Items: {
 		Tooltip: "'C. Lady'"
 	}
 
-	Abundance: {
-		DisplayName: Abundancia
-		Tooltip: "'C. Lady'"
+	DecorativeSuperWeightGainPotion: {
+		DisplayName: Superpoción de Subir de Peso Decorativa
+		Tooltip: ""
+	}
+
+	DecorativeWeightGainPotion: {
+		DisplayName: Poción de Subir de Peso Decorativa
+		Tooltip: ""
+	}
+
+	DecorativeWeightLossPotion: {
+		DisplayName: Poción de Perdida de Peso Decorativa
+		Tooltip: ""
 	}
 
 	SolDrive: {
@@ -1382,6 +1430,20 @@ Buffs: {
 		DisplayName: Buff de Diablo Indulgente
 		Description: Mods.WgMod.Buffs.IndulgentImpBuff.Description
 	}
+
+	GorgeistPet: {
+		// DisplayName: Lil' Gorgie
+		// Description: She's round!
+	}
+
+	SterlingSplinters: {
+		// DisplayName: Sterling Splinters
+		/* Description:
+			'''
+			Silver shards shred your flesh
+			'Ouch! Oof! Ow!'
+			''' */
+	}
 }
 
 Configs: {
@@ -1545,6 +1607,11 @@ Projectiles: {
 	SuperWeightLossPotionProjectile.DisplayName: Superpoción de Perdida de Peso
 	WeightLossPotionProjectile.DisplayName: Poción de Perdida de Peso
 	FatTombstone.DisplayName: Lápida Gorda
+	// TossedPlate.DisplayName: Tossed Plate
+	// TossedFood.DisplayName: Tossed Food
+	// LilGorgie.DisplayName: Lil' Gorgie
+	// SterlingPlatter.DisplayName: Sterling Platter
+	// SterlingExplosion.DisplayName: Sterling Explosion
 	MimicAttack.DisplayName: Ataque Mimico
 	HeartyHeart_Surround.DisplayName: Hearty Heart
 	HeartyHeart_Surround_Blue.DisplayName: Hearty Heart
@@ -1566,6 +1633,7 @@ Projectiles: {
 	// PremiumStrawProjectile.DisplayName: Premium Straw Projectile
 	// IndulgentFireball.DisplayName: Indulgent Fireball
 	StrawProjectile.DisplayName: Proyectil de Paja
+	// Platter.DisplayName: Platter
 }
 
 NPCs: {
@@ -1612,6 +1680,8 @@ NPCs: {
 			LikeNPC_Princess: ¡{NPCName} es mi humana favorita! ¡Tan alegre y divertida!
 			Princess_LovesNPC: ¡No sabia que arpías como {NPCName} podian ser tan amables!
 		}
+
+		// Census.SpawnCondition: Conditions unknown
 	}
 
 	HomingFood.DisplayName: Comida Maldita
@@ -1662,6 +1732,8 @@ NPCs: {
 			LikeNPC_Princess: Esa {NPCName} es una preciosa pequeña mujer.
 			Princess_LovesNPC: ¡{NPCName} es tan grande y suave!
 		}
+
+		// Census.SpawnCondition: Conditions unknown
 	}
 
 	SweetSpirit.DisplayName: Espiritu Dulce
@@ -1707,6 +1779,8 @@ NPCs: {
 			LikeNPC_Princess: ¡Chica rosa dar botín delicioso!
 			Princess_LovesNPC: ¡Nunca vi un mímico como {NPCName} en persona antes! ¡Ella es tan linda!
 		}
+
+		// Census.SpawnCondition: Conditions unknown
 	}
 
 	SugarSpecter.DisplayName: Espectro del Azúcar
@@ -1722,6 +1796,7 @@ NPCs: {
 	// LardDarter_Corrupt.DisplayName: Lard Darter_ Corrupt
 	// LardDarter_Crimson.DisplayName: Lard Darter_ Crimson
 	// Honeybundle.DisplayName: Honeybundle
+	// Gorgeist.DisplayName: Gorgeist
 }
 
 Dialogue: {
@@ -2081,12 +2156,24 @@ Dialogue: {
 		// PlayerMorbidlyObese: I’ve seen some peculiar sights in my travels, but this is a first for me.
 		// PlayerBarelyMobile: Lean down here for a moment, my friend… what sort of magic have you used, and have you any more? I know of a buyer or two.
 	}
+
+	Gorgeist: {
+		// IntroDialogue1: Who dares?
+		// PlateTossDialogue1: Hah!
+		// PlateTossDialogue2: Sterling Platter!
+		// PlateTossDialogue3: Like this?
+		// FoodTossDialogue1: Have a bite!
+		// FoodTossDialogue2: Feeling full?
+		// FoodTossDialogue3: A round on me!
+		// EvilLaugh1: Ha!
+	}
 }
 
 Bestiary: {
 	GroundedHarpy: Un arpía que antes era libre y feliz, ¡engordada hasta que ya no pudo volar! Va a proveerte con materiales utiles del cielo, a regañadientes.
 	Milkmaid: Una chica vaca simple y amable, ¡sus tetinas magicas producen malteadas que pueden cambiar instantaneamente el peso de quien lo beba! Regularmente visita bares lesbianos.
 	OverflowingMimic: Los mímicos son una forma de slime que actua de una manera muy similar a los cangrejos hermitaños, moviendose de cofre en cofre mientras crecen. Pero este puede ya ser un poco grande para su cofre...
+	// Gorgeist: A malevolent spirit lives deep underground in the desert, cursing food to feed and fatten up adventurers. She says she does it to make them defenseless, but this is really just her fetish.
 	HomingFood: Comida maldecida por un espiritu malevoló para buscar y engordar aventureros hasta que esten indefensos.
 	SweetSpirit: Estos espiritus que habitan las cavernas haran su mejor esfuerzo por engordarte.
 	SugarSpecter: Espectros hechos de azúcar condensada y algodón de azúcar. Matalos antes de que te hagan subir de peso...
@@ -2169,5 +2256,10 @@ Achievements: {
 	Help: {
 		// FriendlyName: Help
 		// Description: Mods.WgMod.Achievements.Help.Description
+	}
+
+	GorgeistBeaten: {
+		// FriendlyName: Gorgeist Beaten
+		// Description: Defeat Gorgeist, a malevolent spirit who seeks to fatten up all who oppose her.
 	}
 }
