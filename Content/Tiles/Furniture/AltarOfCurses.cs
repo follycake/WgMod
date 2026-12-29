@@ -13,8 +13,6 @@ public class AltarOfCurses : ModTile
     {
         Main.tileFrameImportant[Type] = true;
 
-        AddMapEntry(new Color(81, 59, 99));
-
         TileObjectData.newTile.CopyFrom(TileObjectData.Style3x3);
         TileObjectData.newTile.DrawYOffset = 2;
         TileObjectData.addTile(Type);

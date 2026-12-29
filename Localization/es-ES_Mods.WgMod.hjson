@@ -1109,21 +1109,6 @@ Items: {
 			'''
 	}
 
-	LardDarterBanner: {
-		// DisplayName: Lard Darter Banner
-		// Tooltip: ""
-	}
-
-	LardlingBanner: {
-		// DisplayName: Lardling Banner
-		// Tooltip: ""
-	}
-
-	LardZombieBanner: {
-		// DisplayName: Lard Zombie Banner
-		// Tooltip: ""
-	}
-
 	AltarOfCurses: {
 		// DisplayName: Altar of Curses
 		/* Tooltip:
@@ -1280,6 +1265,11 @@ Items: {
 				You gain +5 max life per 10kg above 60kg
 				''' */
 		}
+	}
+
+	LardDarterBanner: {
+		// DisplayName: Lard Darter Banner
+		// Tooltip: ""
 	}
 }
 
@@ -1618,11 +1608,12 @@ Tiles: {
 
 	BarnChest: {
 		MapEntry0: Cofre de Establo
-		MapEntry: Mods.WgMod.Tiles.BarnChest.MapEntry
+		MapEntry: Cofre de Establo
 	}
 
 	BarnDresser.MapEntry: Aparador de Establo
 	Oven.MapEntry: Horno
+	// AltarOfCurses.MapEntry: Altar of Curses
 }
 
 InfoDisplays.PortableScale_InfoDisplay.DisplayName: Peso actual
@@ -1764,9 +1755,9 @@ NPCs: {
 	OverindulgentStatueTop.DisplayName: Estatua Sobreindulgente
 	OverindulgentStatueMiddle.DisplayName: Estatua Sobreindulgente
 	OverindulgentStatueBottom.DisplayName: Estatua Sobreindulgente
+	// Honeybundle.DisplayName: Honeybundle
 	// LardDarter_Corrupt.DisplayName: Lard Darter_ Corrupt
 	// LardDarter_Crimson.DisplayName: Lard Darter_ Crimson
-	// Honeybundle.DisplayName: Honeybundle
 }
 
 Dialogue: {
