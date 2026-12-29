@@ -1163,10 +1163,14 @@ Items: {
 	FairyPrincess: {
 		DisplayName: Fairy Princess
 		Tooltip: Just hold her up and she'll aim for you!
-		Banter1: Take that!
-		Banter2: Back off!
-		Banter3: Shoo!
-		Banter4: Get away!
+		Firing1: Take that!
+		Firing2: Back off!
+		Firing3: Shoo!
+		Firing4: Get away!
+		Dropped1: Pick me up at once!
+		Dropped2: Oh servant!
+		Dropped3: You can't just leave me here!
+		Dropped4: Fine, I didn't need you anyways!
 	}
 
 	SlamFire: {
