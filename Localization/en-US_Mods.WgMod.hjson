@@ -2137,6 +2137,7 @@ DeathReason.Milkmaid: Next time listen, honey.
 GlobalItem: {
 	Disabled: "[c/963232:Disabled by {0}]"
 	Ineffective: "[c/963232:Less effective when paired with {0}]"
+	Growth: PLACEHOLDER
 }
 
 Emotes: {

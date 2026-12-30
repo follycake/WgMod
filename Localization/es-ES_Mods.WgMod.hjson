@@ -2146,6 +2146,7 @@ DeathReason.Milkmaid: La proxima vez escucha, cariño.
 GlobalItem: {
 	Disabled: "[c/963232:Desactivado por {0}]"
 	Ineffective: "[c/963232:Menos efectivo cuando combinado con {0}]"
+	// Growth: PLACEHOLDER
 }
 
 Emotes: {

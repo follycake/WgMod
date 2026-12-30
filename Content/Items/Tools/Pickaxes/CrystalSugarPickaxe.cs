@@ -2,8 +2,10 @@ using System;
 using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -24,6 +26,8 @@ public class CrystalSugarPickaxe : ModItem
 
     bool _growth;
 
+    static Asset<Texture2D> _growthTexture;
+
     public override void SetDefaults()
     {
         Item.damage = 15;
@@ -40,6 +44,8 @@ public class CrystalSugarPickaxe : ModItem
         Item.autoReuse = true;
 
         Item.pick = 150;
+
+        _growthTexture = ModContent.Request<Texture2D>("WgMod/Content/Items/Tools/Pickaxes/CrystalSugarPickaxe_Growth");
     }
 
     public override void UpdateInventory(Player player)
@@ -120,14 +126,13 @@ public class CrystalSugarPickaxe : ModItem
     public override bool PreDrawInInventory(SpriteBatch spriteBatch, Vector2 position, Rectangle frame, Color drawColor, Color itemColor, Vector2 origin, float scale)
     {
         Texture2D pickat;
-        Rectangle beh = new(0, 0, 42, 42);
 
         if (_growth)
-            pickat = ModContent.Request<Texture2D>("WgMod/Content/Items/Tools/Pickaxes/CrystalSugarPickaxe_Growth").Value;
+            pickat = _growthTexture.Value;
         else
-            pickat = ModContent.Request<Texture2D>("WgMod/Content/Items/Tools/Pickaxes/CrystalSugarPickaxe").Value;
+            pickat = TextureAssets.Item[Item.type].Value;
 
-        spriteBatch.Draw(pickat, position - Main.screenPosition, beh, drawColor, default, origin, scale, SpriteEffects.None, 0f);
+        spriteBatch.Draw(pickat, position, frame, drawColor, 0f, origin, scale, SpriteEffects.None, 0f);
 
         return false;
     }
