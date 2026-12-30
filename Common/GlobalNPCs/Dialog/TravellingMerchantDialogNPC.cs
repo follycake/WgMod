@@ -7,7 +7,7 @@ namespace WgMod.Common.GlobalNPCs.Dialog;
 
 [Credit(ProjectRole.Programmer, Contributor.follycake)]
 [Credit(ProjectRole.Dialog, Contributor.ANONYMOUS)]
-public class TravelingMerchantDialogNPC : DialogNPC
+public class TravellingMerchantDialogNPC : DialogNPC
 {
     public override int Type => NPCID.TravellingMerchant;
     public override string TypeName => nameof(NPCID.TravellingMerchant);

@@ -2112,7 +2112,7 @@ Dialogue: {
 		PlayerBarelyMobile: I may not understand you, but I’ll admit, you certainly seem to know what you want in this life.
 	}
 
-	TravelingMerchant: {
+	TravellingMerchant: {
 		PlayerMorbidlyObese: I’ve seen some peculiar sights in my travels, but this is a first for me.
 		PlayerBarelyMobile: Lean down here for a moment, my friend… what sort of magic have you used, and have you any more? I know of a buyer or two.
 	}
