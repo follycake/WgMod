@@ -81,7 +81,10 @@ public class FairyPrincess : ModItem
             _dialogueCooldown++;
 
         if (_dialogueCooldown == IdleDialogueCooldownMax)
-            WittyBanter(Banter.Idle, player.velocity, player.Center, 180, 15);
+            if (Main.rand.NextBool(3))
+                _dialogueCooldown = DialogueCooldownMax;
+            else
+                WittyBanter(Banter.Idle, player.velocity, player.Center, 180, 15);
     }
 
     public override void ModifyWeaponDamage(Player player, ref StatModifier damage)
@@ -108,6 +111,7 @@ public class FairyPrincess : ModItem
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Firing3"));
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Firing4"));
                 break;
+
             case Banter.Dropped:
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Dropped1"));
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Dropped2"));
@@ -115,6 +119,7 @@ public class FairyPrincess : ModItem
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Dropped4"));
                 offset = new(0, -16);
                 break;
+
             case Banter.Held:
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Held1"));
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Held2"));
@@ -122,6 +127,7 @@ public class FairyPrincess : ModItem
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Held4"));
                 offset = new(0, -32);
                 break;
+
             case Banter.Idle:
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Idle1"));
                 WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Idle2"));
