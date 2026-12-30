@@ -1,7 +1,7 @@
-using Humanizer;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -19,10 +19,26 @@ public class FairyPrincess : ModItem
     const float Range = 2000f;
 
     const int CooldownMax = 6;
-    const int DialogueCooldownMax = 60 * 12;
+    const int DialogueCooldownMax = 60 * 8;
+    const int IdleDialogueCooldownMax = 60 * 16;
 
     int _cooldown = CooldownMax;
-    int _dialogueCooldown = DialogueCooldownMax;
+    int _dialogueCooldown = 0;
+
+    public enum Banter
+    {
+        Firing,
+        Dropped,
+        Held,
+        Idle
+    }
+
+    public override void SetStaticDefaults()
+    {
+        Main.RegisterItemAnimation(Type, new DrawAnimationVertical(5, 4));
+        ItemID.Sets.AnimatesAsSoul[Type] = true;
+        ItemID.Sets.ItemNoGravity[Type] = true;
+    }
 
     public override void SetDefaults()
     {
@@ -60,6 +76,12 @@ public class FairyPrincess : ModItem
         float immobility = wg.Weight.ClampedImmobility;
 
         _damage.Lerp(immobility);
+
+        if (_dialogueCooldown < IdleDialogueCooldownMax)
+            _dialogueCooldown++;
+
+        if (_dialogueCooldown == IdleDialogueCooldownMax)
+            WittyBanter(Banter.Idle, player.velocity, player.Center, 180, 15);
     }
 
     public override void ModifyWeaponDamage(Player player, ref StatModifier damage)
@@ -69,30 +91,68 @@ public class FairyPrincess : ModItem
 
     public WeightedRandom<string> WittyDialogue = new();
 
+    public void WittyBanter(Banter type, Vector2 velocity, Vector2 position, int duration = 60, int chance = 5)
+    {
+        if (!Main.rand.NextBool(chance))
+            return;
+
+        WittyDialogue.Clear();
+
+        Vector2 offset = new(0, 0);
+
+        switch (type)
+        {
+            case Banter.Firing:
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Firing1"));
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Firing2"));
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Firing3"));
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Firing4"));
+                break;
+            case Banter.Dropped:
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Dropped1"));
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Dropped2"));
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Dropped3"));
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Dropped4"));
+                offset = new(0, -16);
+                break;
+            case Banter.Held:
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Held1"));
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Held2"));
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Held3"));
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Held4"));
+                offset = new(0, -32);
+                break;
+            case Banter.Idle:
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Idle1"));
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Idle2"));
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Idle3"));
+                WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Idle4"));
+                offset = new(0, -32);
+                break;
+        }
+
+        SoundEngine.PlaySound(SoundID.NPCHit5, position);
+
+        PopupText.NewText(new AdvancedPopupRequest() { Text = WittyDialogue, Color = Color.Pink, DurationInFrames = duration, Velocity = velocity }, position + offset);
+
+        _dialogueCooldown = Main.rand.Next(0, 1 + DialogueCooldownMax / 2);
+    }
+
     public override void Update(ref float gravity, ref float maxFallSpeed)
     {
-        if (_dialogueCooldown < DialogueCooldownMax)
+        if (_dialogueCooldown < IdleDialogueCooldownMax)
             _dialogueCooldown++;
 
-        if (_dialogueCooldown == DialogueCooldownMax)
-        {
-            WittyDialogue.Clear();
-            WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Dropped1"), 1);
-            WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Dropped2"), 1);
-            WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Dropped3"), 1);
-            WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Dropped4"), 1);
-
-            SoundEngine.PlaySound(SoundID.NPCHit5, Item.Center);
-
-            PopupText.NewText(new AdvancedPopupRequest() { Text = WittyDialogue, Color = Color.Pink, DurationInFrames = 180, Velocity = Item.velocity }, Item.Center - new Vector2(0, 12));
-
-            _dialogueCooldown = Main.rand.Next(0, 241);
-        }
+        if (_dialogueCooldown >= DialogueCooldownMax)
+            WittyBanter(Banter.Dropped, Item.velocity, Item.Center, 180);
     }
 
     public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
     {
         FindClosestNPC(player, Range, out NPC closestNPC);
+
+        if (closestNPC == null && _dialogueCooldown >= DialogueCooldownMax)
+            WittyBanter(Banter.Held, player.velocity, player.Center, 180);
 
         if (closestNPC == null || _cooldown < CooldownMax)
         {
@@ -112,18 +172,7 @@ public class FairyPrincess : ModItem
 
         velocity = velocity.ToRotation().AngleTowards(targetAngle, MathHelper.ToRadians(360)).ToRotationVector2() * length;
 
-        if (Main.rand.NextBool(5))
-        {
-            WittyDialogue.Clear();
-            WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Firing1"), 1);
-            WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Firing2"), 1);
-            WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Firing3"), 1);
-            WittyDialogue.Add(Language.GetTextValue("Mods.WgMod.Items.FairyPrincess.Firing4"), 1);
-
-            SoundEngine.PlaySound(SoundID.NPCHit5, player.Center);
-
-            PopupText.NewText(new AdvancedPopupRequest() { Text = WittyDialogue, Color = Color.Pink, DurationInFrames = 60, Velocity = velocity }, player.Center);
-        }
+        WittyBanter(Banter.Firing, velocity, position);
     }
 
     public static NPC FindClosestNPC(Player owner, float maxDetectDistance, out NPC closestNPC)

@@ -1156,6 +1156,14 @@ Items: {
 		Dropped2: Oh servant!
 		Dropped3: You can't just leave me here!
 		Dropped4: Fine, I didn't need you anyways!
+		Held1: Nothing to shoot!
+		Held2: Put me down you dolt!
+		Held3: I'm not loot you can show off!
+		Held4: Stop being so handsy!
+		Idle1: So, you're a hero? You're a bit... chubby.
+		Idle2: I'm hungry, find me some dragonfruit!
+		Idle3: You're shorter than I thought you'd be.
+		Idle4: I hope you're stronger than you look.
 	}
 
 	SlamFire: {
