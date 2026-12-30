@@ -386,6 +386,8 @@ public class IndulgentImp : ModMinion<IndulgentImpBuff>
             Projectile.position = _teleTarget;
             TeleportEffects(Projectile.position);
 
+            Projectile.velocity = Vector2.Zero;
+
             _teleDelay = 0;
             _teleTarget = Vector2.Zero;
         }
